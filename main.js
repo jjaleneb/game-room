@@ -18,6 +18,11 @@ import { treesArt } from './art.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { widgets, wire, setChannel } from './panels.js'
 import { hush } from './radio.js'
+import { buildCans } from './cans.js'
+import { canSpot } from './hangout.js'
+import { finds, findList } from './finds.js'
+import { shiftPanel } from './shift.js'
+import { onSpin } from './records.js'
 
 const $ = s => document.querySelector(s)
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -33,7 +38,7 @@ const linked = id => graph.links.flatMap(l => l.source === id ? [{ n: byId[l.tar
 
 // corners of the cabin connect to notes in their own way
 
-const cornerWhy = { code: 'Its code is in the journal', stove: 'Its cut ideas feed the fire', about: 'I mention it in my bio', mail: 'My example in the mailbox' }
+const cornerWhy = { code: 'Its code is in the journal', stove: 'Its cut ideas feed the fire', about: 'I mention it in my bio', mail: 'My example in the mailbox', cork: 'Pinned to the corkboard', games: 'One of the games behind it' }
 
 const state = { mode: 'room', open: null, skill: null, full: false, kind: null, day: null, cell: null, dash: innerWidth > 1000 && innerHeight > 860, tour: !still, trail: [], path: null, duel: false }
 let stage = null
@@ -149,11 +154,12 @@ const about = g => `
   <p class="lead">${esc(g.tagline)}</p>
   <div class="facts"><p>${esc(g.status)}</p><p>${esc(g.tools.join(', '))}</p></div>
   ${g.id === 'crimson-wood' ? '<p class="duel-go"><button class="act" data-duel>Try to parry the knight</button></p>' : ''}
+  ${g.id === 'seven-graves' ? '<p class="duel-go"><button class="act" data-cans>Shoot some tin cans</button></p>' : ''}
   ${g.play || g.github ? `<div class="go">${g.play ? `<a href="${esc(g.play)}">${g.game === 'bloom-and-vine' ? 'Visit' : 'Play'}</a>` : ''}${g.github ? `<a href="${esc(g.github)}">Code</a>` : ''}</div>` : ''}`
 
 // a corner of the cabin: its line, its own extras, then the writing
 
-const ctx = { games, commits, stars, colorOf, esc }
+const ctx = { games, commits, stars, colorOf, esc, inline }
 // where each kind of small star comes from
 
 const titleOf = game => games.find(g => g.game === game)?.title
@@ -181,7 +187,7 @@ $('#list').innerHTML = wide('about-me') + wide('mailbox') + games.map(g => `
   <section style="--c:${colorOf(g)}">
     <div><h2>${esc(g.title)}</h2>${about(g)}${pictures(g)}${more(g)}</div>
     <div>${grouped(notesOf(g))}</div>
-  </section>`).join('') + ['photos', 'skills', 'code-highlights', 'workbench', 'radio', 'trunk', 'inspirations', 'wood-stove'].map(wide).join('') + `
+  </section>`).join('') + ['game-shelf', 'record-player', 'corkboard', 'photos', 'skills', 'code-highlights', 'workbench', 'radio', 'trunk', 'inspirations', 'wood-stove'].map(wide).join('') + `
   <section style="--c:${ideaColor}">
     <div><h2>Shared ideas</h2><p class="lead">Tools and themes that show up in more than one game.</p></div>
     <div>${rows(graph.nodes.filter(n => n.type === 'idea'))}</div>
@@ -215,6 +221,7 @@ const hooks = {
   stoke: () => stage?.stoke(),
   stand: name => stage?.stand(name),
   tune: (...args) => stage?.tune(...args),
+  aurora: () => stage?.aurora(),
   still
 }
 
@@ -249,7 +256,7 @@ function show(id) {
   const others = linked(id).filter(o => o.n !== hub && !(isGame && o.n.game === n.game))
   $('#content').innerHTML = isPlace
     ? `<h2>${esc(n.title)}</h2>${corner(n)}`
-    : `${state.mode === 'list' || state.path !== null ? '' : zooms()}<h2>${esc(n.title)}</h2>${isGame ? clip(n) + about(n) + pictures(n) + compare(n) : ''}${isGame ? '' : `<p class="kind">${esc(kindName(n.type))}</p>`}${isGame ? '' : pictures(n) + compare(n)}${id === 'parry-timing' && stage ? '<p><button class="act" data-duel>Try to parry the knight</button></p>' : ''}<div class="md">${markdown(n.body)}</div>${isGame ? more(n) : ''}${source(n)}${isGame ? `<h3>${notesOf(n).length} notes</h3>${grouped(notesOf(n))}` : ''}${others.length ? `<h3>${isGame ? 'Connected to' : 'Linked notes'}</h3>${links(others)}` : ''}`
+    : `${state.mode === 'list' || state.path !== null ? '' : zooms()}<h2>${esc(n.title)}</h2>${isGame ? clip(n) + about(n) + pictures(n) + compare(n) : ''}${id === 'dead-air' && state.path === null ? `<h3>Try a shift</h3>${shiftPanel()}` : ''}${isGame ? '' : `<p class="kind">${esc(kindName(n.type))}</p>`}${isGame ? '' : pictures(n) + compare(n)}${id === 'parry-timing' && stage ? '<p><button class="act" data-duel>Try to parry the knight</button></p>' : ''}<div class="md">${markdown(n.body)}</div>${isGame ? more(n) : ''}${source(n)}${isGame ? `<h3>${notesOf(n).length} notes</h3>${grouped(notesOf(n))}` : ''}${others.length ? `<h3>${isGame ? 'Connected to' : 'Linked notes'}</h3>${links(others)}` : ''}`
   $('#content').scrollTop = 0
 
   // the short path keeps its buttons under every note until the panel closes
@@ -385,6 +392,7 @@ document.addEventListener('click', e => {
   }
 
   if (e.target.closest('[data-duel]')) stage?.startDuel()
+  if (e.target.closest('[data-cans]')) stage?.startCans()
 
   const z = e.target.closest('[data-zoom]')
   if (z) {
@@ -466,6 +474,25 @@ addEventListener('keydown', e => {
   if (state.duel) return stage.leaveDuel()
   if (!$('#results').hidden) search('')
   else hide()
+})
+
+// a small note when something on the corkboard's list turns up
+
+let toastAt = 0
+
+finds.onFind(f => {
+  const box = $('#toast')
+  box.innerHTML = `<b>${esc(f.name)}</b>Found ${finds.count} of ${finds.list.length}${finds.all ? '. Look up at the sky' : ''}`
+  box.classList.remove('on')
+  void box.offsetWidth
+  box.classList.add('on')
+  clearTimeout(toastAt)
+  toastAt = setTimeout(() => box.classList.remove('on'), 4200)
+  if (finds.all) stage?.aurora(true)
+
+  // keep an open corkboard up to date
+
+  if (state.open === 'corkboard') $('#content .finds').outerHTML = findList(esc)
 })
 
 // one picture at a time, with the rest of its set either side
@@ -814,7 +841,11 @@ async function start() {
     const n = state.open && byId[state.open]
     let look, dir, dist
 
-    if (state.duel) {
+    if (state.duel === 'cans') {
+      look = new T.Vector3(canSpot.at[0], 0.72, canSpot.at[2])
+      dir = new T.Vector3(Math.sin(canSpot.turn), 0.13, Math.cos(canSpot.turn))
+      dist = fit(3.1, 1.9)
+    } else if (state.duel) {
       // eye to eye with the knight
 
       look = new T.Vector3(3.16, 1.36, -2.7)
@@ -988,10 +1019,17 @@ async function start() {
     }
 
     ray.setFromCamera(mouse, camera)
+
+    // things that react come first, unless something else is right in front of them
+
+    const poke = ray.intersectObjects(room.hangout.toys)[0]
+    const hit = ray.intersectObjects(room.targets)[0]
+    if (poke && !(hit && hit.object.userData.id !== state.open && hit.distance < poke.distance - 1.2)) return `toy:${room.hangout.toys.indexOf(poke.object)}`
     return ray.intersectObjects(room.targets)[0]?.object.userData.id || null
   }
 
   canvas.addEventListener('pointerdown', e => {
+    if (state.duel === 'cans') return cans.shoot(e.clientX, e.clientY)
     if (state.duel) return duel.raise(true)
 
     down = [e.clientX, e.clientY]
@@ -1015,6 +1053,7 @@ async function start() {
     if (e.pointerType !== 'mouse') hot = null
     if (typeof id === 'number') return showStar(stars[id])
     if (id === null) return hide()
+    if (id.startsWith('toy:')) return poke(room.hangout.toys[+id.slice(4)].userData)
 
     // click the knight again and he takes you up on it
 
@@ -1022,6 +1061,23 @@ async function start() {
     if (id === 'crimson-wood') room.swing()
     if (id !== state.open) show(id)
   })
+
+  // poke something and see what it does
+
+  function poke({ toy, which }) {
+    if (toy === 'cans') return startCans()
+
+    room.hangout.poke(toy, which)
+    finds.mark(toy)
+    if (toy === 'guitar') sound.strum()
+    if (toy === 'clock') sound.chime(new Date().getHours() % 12 || 12)
+    if (toy === 'kettle') sound.whistle()
+    if (toy === 'window') sound.thunder()
+    if (toy === 'bear') sound.growl()
+    if (toy === 'mushroom') sound.boop(which)
+    if (toy === 'lamp') sound.click()
+    if (toy === 'chandelier') sound.whoosh()
+  }
 
   // keep labels on their objects, and hide any that would overlap
 
@@ -1072,7 +1128,17 @@ async function start() {
       tip.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`
       taken.push([x, y, w, tip.offsetHeight])
     }
-    tip.classList.toggle('on', !!(s && inNotes && !state.duel))
+    const toy = !inNotes && !state.duel && typeof hot === 'string' && hot.startsWith('toy:') && room.hangout.toys[+hot.slice(4)]
+    if (toy) {
+      toy.getWorldPosition(spot).project(camera)
+      if (tip.textContent !== toy.userData.says) tip.textContent = toy.userData.says
+      const w = tip.offsetWidth
+      const x = T.MathUtils.clamp((spot.x + 1) / 2 * innerWidth - w / 2, 8, Math.max(8, f.w - w - 8))
+      const y = T.MathUtils.clamp((1 - spot.y) / 2 * innerHeight + 16, 8, innerHeight - 40)
+      tip.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`
+      taken.push([x, y, w, tip.offsetHeight])
+    }
+    tip.classList.toggle('on', !!(s && inNotes && !state.duel || toy))
 
     // the card beside whatever the light is on
 
@@ -1114,8 +1180,13 @@ async function start() {
         spot.project(camera)
         const [w, h] = b.size
         const x = Math.round((spot.x + 1) / 2 * innerWidth - w / 2)
-        const y = Math.round((1 - spot.y) / 2 * innerHeight - h / 2)
-        const hits = taken.some(r => x < r[0] + r[2] + 4 && x + w + 4 > r[0] && y < r[1] + r[3] + 4 && y + h + 4 > r[1])
+        let y = Math.round((1 - spot.y) / 2 * innerHeight - h / 2)
+        const bumps = at => taken.some(r => x < r[0] + r[2] + 4 && x + w + 4 > r[0] && at < r[1] + r[3] + 4 && at + h + 4 > r[1])
+
+        // on the first view, a label that would overlap slides up or down a little instead of hiding
+
+        if (!inNotes && inCabin && !state.open && bumps(y)) y += [-14, 14, -28, 28, -42, 42, -56, 56, -70, 70].find(d => !bumps(y + d)) || 0
+        const hits = bumps(y)
         on = spot.z < 1 && !hits && x > 2 && x + w < f.w - 2 && y > 0 && y + h < (f.bottom ?? f.h)
 
         if (on && inNotes && !state.open && rank(n) >= 4) loose++
@@ -1165,6 +1236,7 @@ async function start() {
     },
 
     onEnd(g) {
+      if (g.parries) finds.mark('parry')
       const beat = g.parries > record
       record = Math.max(record, g.parries)
 
@@ -1198,6 +1270,8 @@ async function start() {
   // quiet means something else is about to open, so the panel doesn't come back
 
   function leaveDuel(quiet) {
+    if (state.duel === 'cans') return leaveCans(quiet)
+
     state.duel = false
     box.hidden = true
     document.body.classList.remove('duel')
@@ -1212,11 +1286,11 @@ async function start() {
   const block = e => e.code === 'Space' || e.key.toLowerCase() === 'f'
 
   addEventListener('keydown', e => {
-    if (!state.duel || !block(e) || box.classList.contains('over')) return
+    if (state.duel !== true || !block(e) || box.classList.contains('over')) return
     e.preventDefault()
     if (!e.repeat) duel.raise(true)
   })
-  addEventListener('keyup', e => state.duel && block(e) && duel.raise(false))
+  addEventListener('keyup', e => state.duel === true && block(e) && duel.raise(false))
   for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => state.duel && duel.raise(false))
   addEventListener('blur', () => state.duel && duel.raise(false))
 
@@ -1231,6 +1305,90 @@ async function start() {
     if (e.target.closest('[data-again]')) {
       box.classList.remove('over')
       duel.start(record)
+      document.activeElement.blur()
+    }
+  })
+
+  // the tin cans
+
+  const tinBox = $('#cans')
+  let top = 0
+  let quick = 0
+
+  try {
+    top = +localStorage.getItem('best-cans') || 0
+  } catch {}
+
+  const cans = buildCans({
+    camera, hangout: room.hangout, sound,
+
+    onChange(g) {
+      tinBox.querySelector('[data-hits]').textContent = g.hits
+      tinBox.querySelector('[data-best]').textContent = Math.max(top, g.hits)
+      tinBox.querySelectorAll('.shells i').forEach((s, i) => s.classList.toggle('spent', i >= g.shots))
+      tinBox.querySelector('.shells').setAttribute('aria-label', `${g.shots} of 6 shots left`)
+      const call = tinBox.querySelector('.call')
+      call.textContent = g.text
+      call.className = `call ${{ hit: 'parry', miss: 'hurt' }[g.kind] || ''}`
+      void call.offsetWidth
+      call.classList.add('pop')
+      quick = 0.9
+    },
+
+    onEnd(g) {
+      const beat = g.hits > top
+      top = Math.max(top, g.hits)
+      if (g.hits >= 10) finds.mark('cans')
+
+      try {
+        localStorage.setItem('best-cans', top)
+      } catch {}
+
+      tinBox.classList.add('over')
+      tinBox.querySelector('.end h2').textContent = `${g.hits} ${g.hits === 1 ? 'can' : 'cans'}`
+      tinBox.querySelector('.end p').textContent = beat ? 'Your best yet.' : g.hits ? `Your best is ${top}.` : 'They only stay up for a couple of seconds.'
+      tinBox.querySelector('[data-again]').focus({ preventScroll: true })
+    }
+  })
+
+  function startCans() {
+    if (state.mode !== 'room') setMode('room', true)
+    state.duel = 'cans'
+    state.skill = null
+    hot = null
+    $('#panel').hidden = true
+    tinBox.hidden = false
+    tinBox.classList.remove('over')
+    document.body.classList.add('duel', 'aim')
+    orbit.enabled = false
+    cans.start(top)
+    focus()
+    if (document.activeElement !== document.body) document.activeElement.blur()
+  }
+
+  function leaveCans(quiet) {
+    state.duel = false
+    tinBox.hidden = true
+    document.body.classList.remove('duel', 'aim')
+    orbit.enabled = true
+    cans.stop()
+    if (quiet) return
+
+    $('#panel').hidden = !state.open
+    focus()
+  }
+
+  addEventListener('keydown', e => {
+    if (state.duel !== 'cans' || tinBox.classList.contains('over') || e.repeat) return
+    if (e.key >= '1' && e.key <= '6') cans.key(+e.key - 1)
+    if (e.key.toLowerCase() === 'r') cans.refill()
+  })
+
+  tinBox.addEventListener('click', e => {
+    if (e.target.closest('[data-leave]')) leaveCans()
+    if (e.target.closest('[data-again]')) {
+      tinBox.classList.remove('over')
+      cans.start(top)
       document.activeElement.blur()
     }
   })
@@ -1417,7 +1575,11 @@ async function start() {
 
     const fight = duel.update(dt)
     room.tick(t, still ? 0 : dt, state.duel ? fight : still ? 0 : dt)
-    if (state.duel) {
+    if (state.duel === 'cans') {
+      cans.update(dt)
+      tinBox.style.setProperty('--stamina', cans.time)
+      tinBox.style.setProperty('--shown', quick = Math.max(0, quick - dt))
+    } else if (state.duel) {
       duel.draw(dt)
       box.style.setProperty('--stamina', duel.stamina / 100)
       box.style.setProperty('--shown', calm = Math.max(0, calm - dt))
@@ -1483,7 +1645,11 @@ async function start() {
   addEventListener('resize', resize)
   $('#tools').hidden = false
   stage = {
-    focus, startDuel,
+    focus, startDuel, startCans,
+    aurora(on = !room.hangout.aurora) {
+      if (on && dayWant) setDay(false)
+      room.hangout.aurora = on
+    },
     star: s => lit = s,
     starKind(some) {
       picks = some ? stars.filter(some) : []
@@ -1499,6 +1665,8 @@ async function start() {
       notes.pick(matches ? null : state.mode === 'notes' ? state.open : null, matches)
     }
   }
+
+  onSpin(v => room.hangout.turning = v)
 
   resize()
   route()

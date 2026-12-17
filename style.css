@@ -1358,7 +1358,9 @@ h3 {
 }
 
 .md a,
-.md .link {
+.md .link,
+.cases .link,
+.pin .link {
   display: inline;
   padding: 0;
   border: 0;

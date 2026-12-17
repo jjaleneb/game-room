@@ -1,7 +1,10 @@
 // the extra pieces inside the cabin's panels: skills, commits, the stove and the tv
 
 import * as T from 'three'
-import { radioPanel, wireRadio } from './radio.js'
+import { radioPanel, wireRadio, hush } from './radio.js'
+import { recordPanel, wireRecords, lift } from './records.js'
+import { wireShift } from './shift.js'
+import { finds, findList } from './finds.js'
 
 const day = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
 
@@ -66,6 +69,23 @@ export const widgets = {
 
   stand: {
     before: (n, { games, stars, esc }) => `<p class="about-model" role="status"></p>` + games.map(g => [g, stars.filter(s => s.file && s.game === g.game)]).filter(p => p[1].length).map(([g, list]) => `<h3>${esc(g.title)}</h3><div class="chips">${list.map(s => `<button data-stand="${s.file}" aria-pressed="false">${esc(s.title)}</button>`).join('')}</div>`).join('')
+  },
+
+  records: { before: recordPanel },
+
+  games: {
+    before: (n, { esc, inline }) => `<ul class="cases">${n.games.map(l => l.split(' | ')).map(([name, says], i) => `<li><i class="case c${i}" aria-hidden="true"></i><div><strong>${esc(name)}</strong><p>${inline(says)}</p></div></li>`).join('')}</ul>`
+  },
+
+  cork: {
+    before: (n, { commits, esc, inline }) => {
+      const c = commits.recent[0]
+      return `<div class="pins">${n.pins.map(l => l.split(' | ')).map(([top, says]) => `<div class="pin"><h3>${esc(top)}</h3><p>${inline(says)}</p></div>`).join('')}
+        <div class="pin"><h3>Latest commit</h3><p><a href="${esc(c.url)}">${esc(c.text)}</a><small>${esc(c.name)}, ${day(c.at.slice(0, 10))}</small></p></div></div>
+      <h3>Things to find in here <b>${finds.count} of ${finds.list.length}</b></h3>
+      ${findList(esc)}
+      ${finds.all ? '<p><button class="act" data-aurora>Northern lights</button></p>' : '<p class="small">Find them all and look at the sky.</p>'}`
+    }
   },
 
   trunk: {
@@ -150,7 +170,12 @@ export async function setChannel(i, hooks, box) {
 export function wire(box, n, hooks) {
   if (n?.place === 'tv') setChannel(0, hooks, box)
   if (n?.place === 'stand') box.querySelector('[data-stand="horse"]').click()
-  box.querySelectorAll('.radio').forEach(wireRadio)
+  box.querySelectorAll('.radio').forEach(r => {
+    wireRadio(r)
+    r.addEventListener('click', e => e.target.closest('[data-power], [data-seek]') && lift())
+  })
+  box.querySelectorAll('.player').forEach(p => wireRecords(p.parentElement, hush))
+  box.querySelectorAll('[data-shift]').forEach(wireShift)
 
   // a game's own clip plays at the top of its panel
 
@@ -185,5 +210,6 @@ export function wire(box, n, hooks) {
 
     if (channel) setChannel(+channel.dataset.channel, hooks, box)
     if (e.target.closest('[data-stoke]')) hooks.stoke()
+    if (e.target.closest('[data-aurora]')) hooks.aurora()
   })
 }

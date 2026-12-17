@@ -103,7 +103,7 @@
    "tagline": "Hi, I'm Jalene. I make games, and programming them is my favorite part.",
    "github": "https://github.com/jjaleneb",
    "linkedin": "https://www.linkedin.com/in/jaleneburrell",
-   "body": "I study informatics at Arizona State University. What pulls me in is the system underneath: how a parry gets timed, how a night of phone calls is scheduled, how one word is scored against another.\n\nA lot of what I make leans toward horror, or at least toward something slightly off. I've worked in [[godot|Godot]], [[gamemaker|GameMaker]], C++ and plain JavaScript, alone and on a team.\n\nI'm looking for internships in game development and software engineering."
+   "body": "I study informatics at Arizona State University. What pulls me in is the system underneath: how a parry gets timed, how a night of phone calls is scheduled, how one word is scored against another.\n\nA lot of what I make leans toward horror, or at least toward something slightly off. I've worked in [[godot|Godot]], [[gamemaker|GameMaker]], C++ and plain JavaScript, alone and on a team.\n\nSome of my favorite games are on the [[game-shelf|Game shelf]]: Elden Ring, Zelda, Minecraft, Stardew Valley, Red Dead Redemption 2 and GTA V. Two of them are the reason [[crimson-wood|Crimson Wood]] and [[seven-graves|Seven Graves]] exist.\n\nI'm looking for internships in game development and software engineering."
   },
   {
    "id": "code-highlights",
@@ -112,6 +112,37 @@
    "place": "code",
    "tagline": "Four pieces of code from my games, and the problem each one solves.",
    "body": "### Turning brightness into a character\n\nEvery frame of [[crimson-wood|Crimson Wood]] is redrawn as text. Once a cell isn't an edge, its brightness picks one of 16 steps, and its material picks which set of characters those steps come from.\n\n```cpp\nint level = int(clamp(pow(lum, 1.5), 0.0, 0.999) * 16.0);\nint row = int(mid) * 2 + (mc.y < 0.75 ? 1 : 0);\nglyph = lutGlyph(level, row);\n```\n\nMore in [[ascii-renderer|ASCII renderer]].\n\n### A parry that has to be earned\n\nThe shield has to be facing the blow, and raised less than 0.2 seconds ago. Anything older is an ordinary block that costs stamina.\n\n```cpp\nif (t->blockHeld < 0.2f && !finisher) {\n    sfx(S_PARRY, shieldPos, 1.0f);\n    burst(sparks, shieldPos, 26, 1.4f);\n    stagger(attacker, Vector3Negate(dir), 3.0f, 55);\n\n    // then freeze, shake and flash\n}\n```\n\nMore in [[parry-timing|Parry timing]].\n\n### A night that runs from a file\n\n[[dead-air|Dead Air]] sorts a night's events by time once, then only ever looks at the next one. The loop also catches up cleanly if several are due in the same frame.\n\n```gdscript\nwhile _next < _events.size() and _events[_next][\"at\"] <= elapsed:\n\t_run(_events[_next])\n\t_next += 1\n```\n\nMore in [[night-director|Night director]].\n\n### Scoring letters without counting twice\n\nIn [[pourdle|Pourdle]], leftover letters go into a pool. Each match takes one out, so a guess with three Es can't light up all of them when the answer has one.\n\n```js\nfor(let j=0;j<w.length;j++)if(w[j]===al[j]&&pool[w[j]]>0){st[i][j]='g';pool[w[j]]--}})\n```\n\nMore in [[scoring-a-guess|Scoring a guess]]."
+  },
+  {
+   "id": "corkboard",
+   "title": "Corkboard",
+   "type": "place",
+   "place": "cork",
+   "tagline": "What's going on, and a list of things to find.",
+   "pins": [
+    "On the bench | [[dead-air|Dead Air]]. A final sound mix, then playtesting, then itch.io.",
+    "Just finished | [[hive-exe|HIVE.exe]], with a team. Six levels and two bosses.",
+    "Still growing | [[seven-graves|Seven Graves]]. Five chapters are built.",
+    "Looking for | Internships in game development and software engineering. My [[mailbox|Mailbox]] is open."
+   ],
+   "body": ""
+  },
+  {
+   "id": "game-shelf",
+   "title": "Game shelf",
+   "type": "place",
+   "place": "games",
+   "tagline": "Some of my favorite games.",
+   "games": [
+    "Elden Ring | It's the reason [[crimson-wood|Crimson Wood]] exists. The timing, the weight and the lonely places to rest all come from here.",
+    "Zelda: Breath of the Wild | You see a hill, you climb it, and there's always something on the other side.",
+    "Zelda: Tears of the Kingdom | The same world, and now you can build your own way across it.",
+    "Minecraft | A whole world grown from one number. [[made-by-rules|Made by rules]] is the same idea in my own games.",
+    "Stardew Valley | A small farm, a small town, and one person made all of it.",
+    "Red Dead Redemption 2 | Why [[seven-graves|Seven Graves]] is a western. The gunfights and the riding follow its lead.",
+    "Grand Theft Auto V | The radio stations could be a game on their own. [[dead-air|Dead Air]] is a game about running one."
+   ],
+   "body": ""
   },
   {
    "id": "inspirations",
@@ -163,6 +194,14 @@
    "place": "radio",
    "tagline": "Turn the dial and see what's still on the air.",
    "body": "This is the receiver from [[dead-air|Dead Air]], with the same rule for tuning: you have to land within 12 kHz of a station to hear it. Everything else is static.\n\nThe records are in the game too. They came out between 1909 and 1922, so they're in the public domain."
+  },
+  {
+   "id": "record-player",
+   "title": "Record player",
+   "type": "place",
+   "place": "records",
+   "tagline": "Put something on while you look around.",
+   "body": "These are all in the record crate in [[dead-air|Dead Air]]. The oldest were cut for Victor between 1909 and 1922 and are in the public domain.\n\nThe rest are by Kevin MacLeod from [incompetech.com](https://incompetech.com), shortened here, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)."
   },
   {
    "id": "skills",
@@ -1187,6 +1226,18 @@
    "target": "gamemaker"
   },
   {
+   "source": "about-me",
+   "target": "game-shelf"
+  },
+  {
+   "source": "about-me",
+   "target": "crimson-wood"
+  },
+  {
+   "source": "about-me",
+   "target": "seven-graves"
+  },
+  {
    "source": "code-highlights",
    "target": "crimson-wood"
   },
@@ -1231,6 +1282,10 @@
   {
    "source": "dead-air",
    "target": "radio"
+  },
+  {
+   "source": "dead-air",
+   "target": "record-player"
   },
   {
    "source": "hive-exe",

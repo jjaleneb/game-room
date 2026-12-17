@@ -291,6 +291,10 @@ nav button {
   box-shadow: 4px 4px 0 #02060499;
 }
 
+#tip {
+  color: var(--ink);
+}
+
 #card {
   transition: opacity 0.2s steps(3);
 }
@@ -535,5 +539,524 @@ h3 {
 @media (pointer: fine) and (max-width: 1260px) and (min-width: 761px) {
   #dash {
     bottom: 100px;
+  }
+}
+
+/* the record player */
+
+.player {
+  margin: 0 0 16px;
+  padding: 16px;
+  background: var(--deep);
+}
+
+.playing {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.playing > i,
+.crate i {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #0b0909 0 5%, #9c3b2c 6% 32%, #0b0909 33% 40%, #2b2624 41% 43%, #0b0909 44% 54%, #2b2624 55% 57%, #0b0909 58% 70%);
+}
+
+.player .playing > i {
+  background: conic-gradient(#ffffff20 0 8%, #0000 14% 50%, #ffffff20 56% 60%, #0000 66%), radial-gradient(circle, #0b0909 0 5%, #9c3b2c 6% 32%, #0b0909 33% 40%, #2b2624 41% 43%, #0b0909 44% 54%, #2b2624 55% 57%, #0b0909 58%);
+}
+
+.on > .player .playing > i {
+  animation: spin 1.8s steps(24) infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.playing p {
+  margin: 0;
+}
+
+.playing b {
+  display: block;
+  color: #ffc46b;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.player .go {
+  margin: 0;
+}
+
+.act:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.crate {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.crate button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  min-height: 58px;
+  padding: 7px 8px;
+  border: 2px solid var(--line);
+  background: none;
+  font-size: 14px;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.crate button:hover {
+  background: #ffffff10;
+}
+
+.crate button[aria-pressed="true"] {
+  border-color: #ffc46b;
+  background: #ffc46b1c;
+}
+
+.crate i {
+  width: 34px;
+  height: 34px;
+}
+
+.crate small,
+.pin small {
+  display: block;
+  color: var(--soft);
+  font-size: 12px;
+}
+
+/* the game shelf */
+
+.cases {
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.cases li {
+  display: flex;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 2px solid var(--line);
+}
+
+.cases li:last-child {
+  border: 0;
+}
+
+.cases strong {
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.cases p {
+  margin: 5px 0 0;
+  color: var(--soft);
+}
+
+.case {
+  flex: none;
+  width: 46px;
+  height: 66px;
+  border: 2px solid #0c120c;
+  box-shadow: 0 0 0 2px var(--line);
+  background: linear-gradient(var(--a) 0 38%, var(--b) 0 58%, var(--d) 0);
+}
+
+.c0 { --a: #b08a3c; --b: #5c4820; --d: #1c160c; }
+.c1 { --a: #7fb0a0; --b: #4d7a5a; --d: #2f5238; }
+.c2 { --a: #a9c8a0; --b: #8fae62; --d: #43362a; }
+.c3 { --a: #88a8b8; --b: #5f8a3c; --d: #6e5236; }
+.c4 { --a: #d8a25c; --b: #7fa84e; --d: #6b4a2c; }
+.c5 { --a: #e0863c; --b: #a83c24; --d: #3c1410; }
+.c6 { --a: #d0708a; --b: #3a3a58; --d: #171a2c; }
+
+/* the corkboard */
+
+.pins {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px 12px;
+  margin: 8px 0 26px;
+  padding: 20px 14px 18px;
+  background: repeating-conic-gradient(#8f623830 0 25%, #0000 0 50%) 0 0 / 6px 6px, #6b4728;
+}
+
+.pin {
+  position: relative;
+  padding: 18px 12px 12px;
+  background: #e0d2a8;
+  color: #23200f;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.pin:nth-child(3n + 2) {
+  background: #c0cd9a;
+}
+
+.pin:nth-child(4n + 3) {
+  background: #ddba78;
+}
+
+.pin::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  background: #b8402c;
+  box-shadow: 2px 2px 0 #0005;
+}
+
+.pin:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+#content .pin h3,
+#list .pin h3 {
+  margin: 0 0 6px;
+  color: #23200f;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.pin p {
+  margin: 0;
+}
+
+.pin .link,
+.pin a {
+  color: #1f4a26;
+}
+
+.pin small {
+  margin-top: 5px;
+  color: #4a4426;
+}
+
+.finds {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px 14px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.finds li {
+  display: flex;
+  gap: 9px;
+}
+
+.finds i {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--line);
+}
+
+.finds .got i {
+  border-color: var(--lamp);
+  background: var(--lamp);
+  box-shadow: inset 0 0 0 2px var(--night);
+}
+
+.finds em {
+  color: var(--soft);
+  font-style: normal;
+}
+
+/* a shift at the desk */
+
+.shift {
+  margin: 0 0 24px;
+  padding: 14px;
+  background: var(--deep);
+}
+
+.shift p {
+  margin: 0;
+}
+
+.hour {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  color: var(--soft);
+}
+
+.hour b {
+  color: #ffc46b;
+  font-weight: 400;
+  font-size: 22px;
+}
+
+.air,
+.quiet3 {
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.air.off .now {
+  color: #ff9a82;
+}
+
+.bar3 {
+  height: 12px;
+  margin-top: 6px;
+  border: 2px solid var(--line);
+  overflow: hidden;
+}
+
+.bar3 i {
+  display: block;
+  height: 100%;
+  background: #ffc46b;
+  transform-origin: left;
+}
+
+.quiet3 .bar3 i {
+  background: #d9503a;
+  transform: scaleX(0);
+}
+
+.jobs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.jobs button {
+  min-height: 96px;
+  padding: 10px 8px;
+  border: 2px solid var(--lamp);
+  background: #a9d58c24;
+  font-size: 13px;
+  line-height: 1.25;
+  text-align: left;
+  vertical-align: top;
+}
+
+.jobs b {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 400;
+  font-size: 15px;
+}
+
+.jobs button:disabled {
+  border-color: var(--line);
+  background: none;
+  color: var(--soft);
+  cursor: default;
+}
+
+.jobs .hurry:enabled {
+  border-color: #ff9a82;
+  background: #d9503a50;
+}
+
+.tell {
+  min-height: 3em;
+}
+
+.tell.bad {
+  color: #ff9a82;
+}
+
+.tell.good {
+  color: var(--lamp);
+}
+
+.shift .act {
+  margin-top: 8px;
+}
+
+/* the tin cans share their look with the parry game */
+
+#cans {
+  position: fixed;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+}
+
+#cans button {
+  min-height: 46px;
+  padding: 0 20px;
+  border: 2px solid;
+  border-color: var(--bevel);
+  background: var(--night);
+  font: 400 17px/1 var(--title);
+  pointer-events: auto;
+}
+
+#cans [data-again] {
+  background: var(--lamp);
+  color: var(--deep);
+}
+
+#cans .top {
+  position: absolute;
+  inset: 18px 24px auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+#cans .score {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  min-height: 46px;
+  margin-right: auto;
+  padding: 8px 18px;
+  background: var(--night);
+}
+
+#cans p {
+  margin: 0;
+}
+
+.shells {
+  display: flex;
+  gap: 5px;
+}
+
+.shells i {
+  width: 9px;
+  height: 22px;
+  background: linear-gradient(#c98f3f 0 72%, #7a5520 0);
+}
+
+.shells .spent {
+  background: #ffffff24;
+}
+
+#cans .low {
+  position: absolute;
+  inset: auto 24px 24px;
+  text-align: center;
+  text-shadow: 0 1px 8px #000, 0 0 3px #000;
+}
+
+#cans .call.parry {
+  font-size: 44px;
+}
+
+#cans .end {
+  display: none;
+}
+
+#cans.over .end {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: min(380px, calc(100vw - 40px));
+  padding: 26px;
+  transform: translate(-50%, -50%);
+  background: var(--night);
+  text-align: center;
+}
+
+#cans .end p {
+  margin: 0 0 20px;
+}
+
+#cans .end .go {
+  justify-content: center;
+  margin: 0;
+}
+
+#cans.over .low,
+#cans.over .call,
+#cans.over .top [data-leave] {
+  display: none;
+}
+
+#tags .place.on {
+  white-space: nowrap;
+}
+
+body.aim #view {
+  cursor: crosshair;
+}
+
+@media (pointer: coarse) {
+  #cans .keyed {
+    display: none;
+  }
+}
+
+/* when something gets found */
+
+#toast {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 9;
+  margin: 0;
+  padding: 10px 16px;
+  border: 2px solid;
+  border-color: var(--bevel);
+  background: var(--night);
+  color: var(--soft);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.2s steps(3), transform 0.2s steps(3);
+  pointer-events: none;
+}
+
+#toast.on {
+  opacity: 1;
+  transform: none;
+}
+
+#toast b {
+  display: block;
+  color: var(--lamp);
+  font-weight: 400;
+}
+
+@media (max-width: 480px) {
+  .pins,
+  .finds,
+  .crate {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .on > .player .playing > i {
+    animation: none;
   }
 }

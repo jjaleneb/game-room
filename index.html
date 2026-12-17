@@ -80,6 +80,26 @@
   </div>
 </section>
 
+<section id="cans" aria-label="Shoot the tin cans" hidden>
+  <div class="top">
+    <div class="score">
+      <p><b data-hits>0</b> hit, best <b data-best>0</b></p>
+      <div class="shells" role="img"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="bar2" role="presentation"><i></i></div>
+    </div>
+    <button data-leave>Leave</button>
+  </div>
+  <p class="call" role="status"></p>
+  <div class="end">
+    <h2></h2>
+    <p></p>
+    <div class="go"><button data-again>Go again</button><button data-leave>Leave</button></div>
+  </div>
+  <div class="low"><p>Six shots, then you reload. <span class="keyed">Click the cans, or press 1 to 6. R reloads early.</span></p></div>
+</section>
+
+<p id="toast" role="status"></p>
+
 <dialog id="shot" aria-label="Your photo">
   <img alt="Your photo of the cabin">
   <p>On a phone, press and hold the picture to save it.</p>
