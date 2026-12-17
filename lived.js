@@ -136,7 +136,7 @@ export function addLife(kit, data) {
   const guitar = new T.Group()
   guitar.position.set(2.95, 0.06, 1.2)
   guitar.rotation.set(-0.2, 0.35, 0)
-  world.add(guitar)
+  world.add(live(guitar))
   const body = new T.Shape()
   body.moveTo(0, 0)
   body.bezierCurveTo(0.2, -0.01, 0.235, 0.16, 0.17, 0.25)
@@ -530,4 +530,6 @@ export function addLife(kit, data) {
     hands[0].rotation.z = -((now.getHours() % 12) + m / 60) / 12 * Math.PI * 2
     hands[1].rotation.z = -m / 60 * Math.PI * 2
   })
+
+  return { guitar }
 }

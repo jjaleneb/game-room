@@ -68,7 +68,7 @@ export function buildPlaces(kit, data) {
 
   // a small carved bear
 
-  sculpt('carved_bear', std('#4d2d16', { roughness: 0.6, kind: 'wood' }), [0.48, 1.985, 0.36], 0.25, 0.95, hearth)
+  const carving = sculpt('carved_bear', std('#4d2d16', { roughness: 0.6, kind: 'wood' }), [0.48, 1.985, 0.36], 0.25, 0.95, hearth)
 
   // the stove: feet, belly, top plate, door and pipe
 
@@ -1065,7 +1065,8 @@ export function buildPlaces(kit, data) {
     lp.setZ(i, lp.getZ(i) * k)
   }
   pleats.computeVertexNormals()
-  stump.add(mesh(pleats, std('#d9a765', { emissive: '#ff9d45', emissiveIntensity: 0.6, side: T.DoubleSide, roughness: 1 }), [0.2, 0.9, -0.1]))
+  const shade = std('#d9a765', { emissive: '#ff9d45', emissiveIntensity: 0.6, side: T.DoubleSide, roughness: 1 })
+  stump.add(mesh(pleats, shade, [0.2, 0.9, -0.1]))
 
   const portrait = paint(320, 384, (x, w, h) => {
     const sky = x.createLinearGradient(0, 0, 0, h)
@@ -1090,8 +1091,12 @@ export function buildPlaces(kit, data) {
   stump.add(tube(0.04, 0.035, 0.085, std('#e9dcc0', { roughness: 0.4 }), [0.12, 0.566, 0.14]))
   stump.add(mesh(new T.TorusGeometry(0.028, 0.007, 6, 16), std('#e9dcc0', { roughness: 0.4 }), [0.165, 0.566, 0.14]))
 
+  world.updateMatrixWorld(true)
+
   return {
-    glowLight, stoke,
+    glowLight, stoke, shade,
+    bear: live(carving),
+    kettle: stove.localToWorld(new T.Vector3(-0.28, 0.98, 0.08)),
 
     // show a picture or video on the tv, or snow when there is none
 

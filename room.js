@@ -9,29 +9,33 @@ import { dressKnight } from './knight.js'
 import { leaf, leafArt, petalArt, bloom, cup, threads, bud } from './leaves.js'
 import { buildExtra } from './extra.js'
 import { addLife } from './lived.js'
+import { buildHangout } from './hangout.js'
 import { buildOutside, inWater } from './outside.js'
 import { surface } from './detail.js'
-import { paint, boards, timber, rugArt, plaidArt, pictureArt, plateArt, webArt, moonArt, nightArt, glowArt, barkArt, ringArt, labelArt } from './art.js'
+import { paint, boards, timber, rugArt, plaidArt, plateArt, webArt, moonArt, nightArt, glowArt, barkArt, ringArt, labelArt } from './art.js'
 
 // where the camera goes for each game, and the box that catches clicks
 
 export const spots = {
   'dead-air': { look: [-3.25, 1.1, -3.1], from: [0.45, 0.95, 1.9], dist: 3.1, tag: [-3.4, 1.55, -2.9], box: [2.5, 2.6, 1.4], at: [-3.3, 1.3, -2.9] },
   'crimson-wood': { look: [3.6, 1.15, -2.7], from: [0.1, 0.16, 1.9], dist: 4.2, tag: [3.6, 2.85, -3], box: [2.1, 2.6, 1.3], at: [3.6, 1.3, -2.9] },
-  'hive-exe': { look: [-4.45, 1.3, -1.55], from: [1.9, 0.4, 0.75], dist: 2.5, tag: [-4.5, 2.2, -1.5], box: [0.7, 2, 1.1], at: [-4.5, 1, -1.55] },
+  'hive-exe': { look: [-4.45, 1.3, -1.55], from: [1.9, 0.4, 0.75], dist: 2.5, tag: [-4.5, 0.6, -1.15], box: [0.7, 2, 1.1], at: [-4.5, 1, -1.55] },
   'pourdle': { look: [-4.4, 1.05, 2.9], from: [1.8, 0.4, 0.7], dist: 3, tag: [-4.3, 1.25, 3.1], box: [0.8, 2.1, 1.2], at: [-4.4, 1.05, 2.9] },
   'bloom-and-vine': { look: [6.4, 0.85, 2.7], from: [0.9, 0.3, 1.2], dist: 3.6, tag: [6.4, 2.1, 2.7], box: [1.4, 2.4, 1.2], at: [6.4, 0.9, 2.7] },
   'seven-graves': { look: [1.5, 0.28, 5.75], from: [-0.35, 0.5, 1.8], dist: 4.1, tag: [-0.6, 0.75, 6.2], box: [4.2, 1.3, 1.3], at: [0.7, 0.4, 5.95] },
   'mailbox': { look: [0.72, 0.72, 4.75], from: [0.75, 0.3, 1.1], dist: 2.1, tag: [0.72, 1.28, 4.75], box: [0.6, 1.5, 0.7], at: [0.72, 0.5, 4.75] },
-  'about-me': { look: [-2.2, 0.75, -0.8], from: [0.55, 0.42, 1.2], dist: 3, tag: [-2.45, 1.45, -0.8], box: [1.6, 1.3, 1.1], at: [-2.25, 0.65, -0.8] },
-  'skills': { look: [1.35, 2, -3.5], from: [0.16, 0.06, 1.2], dist: 3, tag: [1.35, 2.95, -3.5], box: [2.2, 1.4, 0.35], at: [1.35, 2.05, -3.5] },
-  'workbench': { look: [1.35, 1.1, -3.2], from: [0.1, 0.5, 1.2], dist: 2.5, tag: [1.35, 0.6, -2.8], box: [2.1, 1.35, 0.8], at: [1.35, 0.68, -3.15] },
+  'about-me': { look: [-2.2, 0.75, -0.8], from: [0.55, 0.42, 1.2], dist: 3, tag: [-2.0, 1.3, -0.7], box: [1.6, 1.3, 1.1], at: [-2.25, 0.65, -0.8] },
+  'skills': { look: [1.35, 2, -3.5], from: [0.16, 0.06, 1.2], dist: 3, tag: [0.9, 2.12, -3.5], box: [2.2, 1.4, 0.35], at: [1.35, 2.05, -3.5] },
+  'workbench': { look: [1.35, 1.1, -3.2], from: [0.1, 0.5, 1.2], dist: 2.5, tag: [0.75, 0.75, -2.8], box: [2.1, 1.35, 0.8], at: [1.35, 0.68, -3.15] },
   'wood-stove': { look: [-0.75, 1.15, -2.8], from: [0.4, 0.22, 1.5], dist: 4, tag: [-0.85, 2.45, -3.2], box: [1.9, 2.8, 1.5], at: [-0.85, 1.4, -2.9] },
   'old-tv': { look: [-4.35, 1, 1.45], from: [1.9, 0.16, 0.35], dist: 2.3, tag: [-4.4, 1.75, 1.45], box: [0.75, 1.5, 1.2], at: [-4.4, 0.75, 1.45] },
   'inspirations': { look: [-4.5, 1.25, -0.15], from: [1.9, 0.22, 0.5], dist: 2.7, tag: [-4.5, 2.42, 0], box: [0.5, 2.2, 1.35], at: [-4.6, 1.1, -0.15] },
   'radio': { look: [-1.55, 0.68, 2.98], from: [1.3, 0.42, 0.66], dist: 1.9, tag: [-1.55, 1.12, 2.98], box: [0.8, 1.1, 0.7], at: [-1.55, 0.5, 2.98] },
   'model-stand': { look: [2.02, 0.6, 2.86], from: [0.6, 0.42, 1.2], dist: 2.6, tag: [2.02, 1.35, 2.86], box: [1.1, 1.2, 1.1], at: [2.02, 0.6, 2.86] },
   'photos': { look: [1.38, 2.8, -3.65], from: [0.1, -0.02, 1.2], dist: 1.9, tag: [0.5, 3.2, -3.6], box: [2.4, 0.45, 0.4], at: [1.38, 2.94, -3.6] },
+  'record-player': { look: [4.15, 0.95, 0.35], from: [1, 0.42, 0.72], dist: 2.5, tag: [4, 1.82, 0], box: [1, 0.85, 1.3], at: [4.2, 1.14, 0.32] },
+  'game-shelf': { look: [4.25, 0.46, 0.36], from: [1, 0.3, 0.64], dist: 2.1, tag: [4.75, 0.98, -0.1], box: [0.9, 0.72, 1.35], at: [4.2, 0.36, 0.32] },
+  'corkboard': { look: [-4.75, 2.36, 1.4], from: [1.9, 0.02, 0.3], dist: 2.2, tag: [-4.7, 2.5, 2.1], box: [0.25, 0.82, 1.25], at: [-4.74, 2.36, 1.4] },
   'trunk': { look: [3.95, 0.45, 1.75], from: [0.3, 0.6, 1.2], dist: 2.7, tag: [4.05, 1.1, 1.75], box: [1.3, 1, 0.9], at: [3.95, 0.45, 1.75] },
   'code-highlights': { look: [-0.4, 0.5, 0.75], from: [0.35, 1.1, 1.1], dist: 2.1, tag: [-0.35, 0.85, 0.75], box: [1.6, 0.75, 0.9], at: [-0.35, 0.36, 0.75] }
 }
@@ -645,9 +649,6 @@ export async function buildRoom(scene, data, onProgress) {
     world.add(mesh(new T.CircleGeometry(r, 32), new T.MeshStandardMaterial({ map: plateArt(shape), roughness: 0.5 }), [x, y, wallZ + 0.121]))
   }
 
-  world.add(soft(0.05, 0.52, 0.68, 0.015, wood, [leftX + 0.1, 2.35, 1.45]))
-  world.add(mesh(new T.PlaneGeometry(0.56, 0.4), new T.MeshStandardMaterial({ map: pictureArt(), roughness: 0.8 }), [leftX + 0.128, 2.35, 1.45], [0, Math.PI / 2, 0]))
-
   // oil lantern with a brass reflector
 
   const sconce = new T.Group()
@@ -683,7 +684,7 @@ export async function buildRoom(scene, data, onProgress) {
   chandelier.add(mesh(new T.CylinderGeometry(0.475, 0.475, 0.07, 48, 1, true), std('#1b1512', { roughness: 0.5, metalness: 0.5, side: T.DoubleSide }), [0, 0, 0]))
   for (let i = 0; i < 18; i++) chandelier.add(mesh(new T.SphereGeometry(0.009, 6, 5), brass, [Math.cos(i / 18 * 6.283) * 0.48, 0, Math.sin(i / 18 * 6.283) * 0.48]))
 
-  world.add(chandelier)
+  world.add(live(chandelier))
 
   // dead air: the radio desk
 
@@ -1415,7 +1416,8 @@ export async function buildRoom(scene, data, onProgress) {
   put('lot_sign', [-6.3, -0.24, 2.6], 0.85, 0.56)
 
   for (const [x, z] of [[5.5, 0.7], [7, 1.3], [-5.6, 3.3], [4.9, 4.9], [-5.7, 1.5], [7.3, 3.9], [5.7, -2.4], [3.6, 6.6], [-4.5, 6.3], [-4, 4.6]]) put('fern', [x, -0.25, z], rand() * 6, between(0.6, 1))
-  for (const [x, z] of [[5.4, 1.9], [-5.3, 4.4], [4.5, 5.7], [7.3, 2.2], [-1.75, 7.2]]) put('mushrooms', [x, -0.24, z], rand() * 6, between(0.9, 1.5))
+  const shrooms = []
+  for (const [x, z] of [[5.4, 1.9], [-5.3, 4.4], [3.6, 6.9], [7.3, 2.2], [-1.75, 7.2]]) shrooms.push(put('mushrooms', [x, -0.24, z], rand() * 6, between(0.9, 1.5)))
 
   // firewood, and a stump with the axe still in it
 
@@ -1551,7 +1553,7 @@ export async function buildRoom(scene, data, onProgress) {
 
   const small = innerWidth <= 760
   if (!small) light(new T.PointLight('#ffb05c', 3, 4.2, 1.6), [-3.6, 1.75, -2.5])
-  light(new T.PointLight('#ffb45f', 3, 4.6, 1.6), [-1.6, 1.35, -0.7])
+  const lampLight = light(new T.PointLight('#ffb45f', 3, 4.6, 1.6), [-1.6, 1.35, -0.7])
   if (!small) light(new T.PointLight('#ffb866', 2.4, 4, 1.6), [1.1, 1.75, -2.6])
   light(new T.PointLight('#ffa552', 5, 4.8, 1.6), [3.9, 2.5, -1.9])
   if (!small) light(new T.PointLight('#ffab58', 3.6, 4.8, 1.6), [-3.4, 1.9, 2])
@@ -1562,9 +1564,11 @@ export async function buildRoom(scene, data, onProgress) {
 
   let dim = 1
   const places = buildPlaces({ world, ticks, rand, between, std, mesh, box, soft, tube, lathe, beam, log, fire, wood, darkWood, bark, cutEnd, brass, black, glow, live, sculpt, wallZ, leftX, H, peak, dim: () => dim }, data)
-  addLife({ world, ticks, rand, between, std, mesh, box, soft, tube, lathe, beam, log, fire, wood, darkWood, bark, cutEnd, brass, black, glow, live, sculpt, wallZ, leftX, H, peak, put }, data)
+  const { guitar } = addLife({ world, ticks, rand, between, std, mesh, box, soft, tube, lathe, beam, log, fire, wood, darkWood, bark, cutEnd, brass, black, glow, live, sculpt, wallZ, leftX, H, peak, put }, data)
 
   const stand = buildExtra({ world, std, mesh, tube, log, brass, wood, darkWood, glow, live, ticks, put }, f => models[f] || loadModel(f))
+
+  const hangout = buildHangout({ world, std, mesh, box, soft, tube, lathe, beam, log, fire, brass, wood, darkWood, black, glow, live, ticks, leftX }, { guitar, chandelier, candles, hemi, sun, shade: places.shade, lampLight, kettle: places.kettle, bear: places.bear, shrooms })
 
   const outside = buildOutside({ world, ticks, mesh, std, glow, live, rim, rand, between })
 
@@ -1735,7 +1739,7 @@ export async function buildRoom(scene, data, onProgress) {
   })
   const shadeMat = new T.MeshBasicMaterial({ map: shadeArt, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })
 
-  for (const [x, z, w, d] of [[-3.25, -3.05, 3.4, 1.7], [-4.55, -1.55, 1.1, 1.6], [-4.6, -0.15, 1.1, 1.8], [-4.45, 1.45, 1.2, 1.7], [-4.4, 2.9, 1.1, 1.5], [1.35, -3.15, 2.7, 1.4], [3.1, -2.7, 1.8, 1.6], [3.95, 1.75, 1.7, 1.2], [-0.35, 0.75, 2.1, 1.2], [-2.5, -0.75, 1.5, 1.4], [-1.72, -0.95, 0.7, 0.7], [-1.55, 2.98, 1, 1], [2.02, 2.86, 1.6, 1.6], [0.75, -1.3, 1.2, 1.1]]) {
+  for (const [x, z, w, d] of [[-3.25, -3.05, 3.4, 1.7], [-4.55, -1.55, 1.1, 1.6], [-4.6, -0.15, 1.1, 1.8], [-4.45, 1.45, 1.2, 1.7], [-4.4, 2.9, 1.1, 1.5], [1.35, -3.15, 2.7, 1.4], [3.1, -2.7, 1.8, 1.6], [3.95, 1.75, 1.7, 1.2], [-0.35, 0.75, 2.1, 1.2], [-2.5, -0.75, 1.5, 1.4], [-1.72, -0.95, 0.7, 0.7], [-1.55, 2.98, 1, 1], [2.02, 2.86, 1.6, 1.6], [0.75, -1.3, 1.2, 1.1], [4.2, 0.32, 1.2, 1.6]]) {
     const m = live(new T.Mesh(new T.PlaneGeometry(w, d), shadeMat))
     m.rotation.x = -Math.PI / 2
     m.position.set(x, 0.019, z)
@@ -1760,7 +1764,7 @@ export async function buildRoom(scene, data, onProgress) {
   }
 
   return {
-    world, lights, targets, swing, watch, glow, sun, patches, places, stand, setDay, fallAt: outside.edge,
+    world, lights, targets, swing, watch, glow, sun, patches, places, stand, hangout, setDay, fallAt: outside.edge,
     fighter,
     swinging: () => slash.isRunning() || push > 0.01,
     setDim: v => dim = v,
