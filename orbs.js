@@ -63,7 +63,9 @@ export const homes = {
   'music-with-no-files': [7.05, 1.05, 2.55],
   'made-by-rules': [1.5, 1.35, -2.95],
   'sound-from-code': [2.95, 1.15, 1.35],
-  'remembering-players': [3.6, 1.1, 1.75]
+  'remembering-players': [3.6, 1.1, 1.75],
+  'nerve-and-ink': [1.25, 0.95, 6.15],
+  'gunfights': [1.35, 0.2, 6.55]
 }
 
 export function buildOrbs(scene, graph, glow) {

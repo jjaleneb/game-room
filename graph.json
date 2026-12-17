@@ -145,7 +145,7 @@
    "title": "Old TV",
    "type": "place",
    "place": "tv",
-   "tagline": "Real gameplay from Dead Air and Crimson Wood.",
+   "tagline": "Real gameplay from Dead Air, Crimson Wood, HIVE.exe and Seven Graves.",
    "body": ""
   },
   {
@@ -831,6 +831,9 @@
    "title": "Basic enemies",
    "game": "hive-exe",
    "type": "system",
+   "shots": [
+    "shots/hive-tundra.webp | A spider waiting on a ledge"
+   ],
    "body": "I wrote the basic enemy behavior in GML, and worked on sprites and sounds."
   },
   {
@@ -845,6 +848,23 @@
    "title": "HIVE.exe",
    "game": "hive-exe",
    "type": "game",
+   "shots": [
+    "shots/hive-menu.webp | The title screen",
+    "shots/hive-boot.webp | The boot log after the crash",
+    "shots/hive-tundra.webp | Subzero Tundra, with a spider overhead",
+    "shots/hive-night.webp | Later in the same level, once the storm sets in",
+    "shots/hive-tundrafin.webp | Tundrafin, the ice boss",
+    "shots/hive-fire.webp | Scorched Valley, where the floor is lava",
+    "shots/hive-pyreworm.webp | Pyreworm, the lava boss"
+   ],
+   "controls": [
+    "A and D, or the arrows | Move",
+    "Space | Jump, and hold to hover",
+    "F | Shoot",
+    "Shift and a direction | Slide",
+    "Esc | Pause"
+   ],
+   "clip": "clips/hive.mp4",
    "numbers": [
     "6 | levels, all designed by me",
     "2 | regions",
@@ -865,6 +885,9 @@
    "title": "Health bar and story screens",
    "game": "hive-exe",
    "type": "visuals",
+   "shots": [
+    "shots/hive-boot.webp | The boot log after the crash"
+   ],
    "body": "I made the health bar, the intro, and the story screens that explain how the robot ended up here."
   },
   {
@@ -886,6 +909,10 @@
    "title": "Two bosses",
    "game": "hive-exe",
    "type": "design",
+   "shots": [
+    "shots/hive-tundrafin.webp | Tundrafin",
+    "shots/hive-pyreworm.webp | Pyreworm, firing its beams"
+   ],
    "body": "Each region is three rooms, and the third is the arena.\n\n- **Tundrafin**, in Subzero Tundra, is an ice fish that freezes you and floods the arena.\n- **Pyreworm**, in Scorched Valley, is a lava dragon that spawns wasps and changes form.\n\nBoth change the room you're fighting in, not only their own attacks."
   },
   {
@@ -1066,11 +1093,25 @@
    "body": "Nobody types accents on a phone. Every name is taken apart, its accents are thrown away, and what's left is compared.\n\n```js\nconst norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()\n```\n\nSpaces and punctuation go too, so you can find Jack Daniel's without the apostrophe. Searching a brand lists everything it makes."
   },
   {
+   "id": "gunfights",
+   "title": "Gunfights",
+   "game": "seven-graves",
+   "type": "system",
+   "body": "The gun comes up over Cal's shoulder, and he reloads one cartridge at a time.\n\nThere's no cover button. Cover is whatever solid thing is between him and the man shooting, because gunmen can only hit what they can see.\n\nThere's no health bar either. Getting hit bleeds in from the edges of the screen, and it heals if he keeps his head down."
+  },
+  {
    "id": "modelling-cal",
    "title": "Modelling Cal",
    "game": "seven-graves",
    "type": "visuals",
    "body": "Cal is modelled by hand in [[blender|Blender]] from a character sheet. He's on screen for the whole game, so he's worth the time."
+  },
+  {
+   "id": "nerve-and-ink",
+   "title": "Nerve and ink",
+   "game": "seven-graves",
+   "type": "design",
+   "body": "Cal has a nerve meter. It rises near lamplight, drains in the dark, and drops when something scares him.\n\nThe lower it gets, the worse the picture and sound get: tape noise, a heartbeat, a shaky camera and heavier feet.\n\nThe game saves itself at a few checkpoints. Anywhere else, Cal has to write in his journal, and the ink runs out."
   },
   {
    "id": "ps1-look",
@@ -1084,13 +1125,38 @@
    "title": "Seven Graves",
    "game": "seven-graves",
    "type": "game",
+   "shots": [
+    "shots/graves-title.webp | The title screen",
+    "shots/graves-farm.webp | Amos's farm at sundown",
+    "shots/graves-ride.webp | Riding up to the house",
+    "shots/graves-town.webp | Into Bitter Springs after dark",
+    "shots/graves-street.webp | Townsfolk outside the telegraph office",
+    "shots/graves-talk.webp | Asking around a mining camp",
+    "shots/graves-river.webp | The river town, later on",
+    "shots/graves-ferry.webp | The ferry crossing"
+   ],
+   "numbers": [
+    "5 | chapters",
+    "22,386 | lines of GDScript"
+   ],
+   "controls": [
+    "W A S D | Walk, or steer the horse",
+    "Shift | Run",
+    "E | Talk and use things",
+    "H | Whistle for the horse",
+    "Right mouse, then left | Aim, then fire",
+    "R | Reload, one cartridge at a time"
+   ],
+   "clip": "clips/seven-graves.mp4",
    "tagline": "A psychological horror western about an outlaw whose gang is dying one by one.",
-   "status": "Early development.",
+   "status": "In development. Five chapters are built.",
    "tools": [
     "Godot",
-    "Blender"
+    "GDScript",
+    "Blender",
+    "Python"
    ],
-   "body": "You play Cal Mercer. The people he rode with keep turning up dead.\n\nThe look is covered in [[ps1-look|PS1 look]], and [[modelling-cal|Modelling Cal]] is about the lead."
+   "body": "You play Cal Mercer. The people he rode with keep turning up dead.\n\nThe look is covered in [[ps1-look|PS1 look]], and [[modelling-cal|Modelling Cal]] is about the lead. [[nerve-and-ink|Nerve and ink]] and [[gunfights|Gunfights]] are how it plays."
   }
  ],
  "links": [
@@ -1428,6 +1494,14 @@
   },
   {
    "source": "modelling-cal",
+   "target": "seven-graves"
+  },
+  {
+   "source": "nerve-and-ink",
+   "target": "seven-graves"
+  },
+  {
+   "source": "gunfights",
    "target": "seven-graves"
   },
   {
@@ -2037,6 +2111,21 @@
    "source": "adding-a-drink",
    "target": "typing-limon-finds-lim-n",
    "why": "So names can be spelled the way they really are"
+  },
+  {
+   "source": "gunfights",
+   "target": "nerve-and-ink",
+   "why": "Low nerve makes the sights sway"
+  },
+  {
+   "source": "gunfights",
+   "target": "inspirations",
+   "why": "The gunfights follow Red Dead Redemption 2"
+  },
+  {
+   "source": "nerve-and-ink",
+   "target": "ps1-look",
+   "why": "Low nerve shows up in the picture itself"
   }
  ]
 }

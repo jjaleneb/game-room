@@ -366,7 +366,7 @@ export function addLife(kit, data) {
       x.drawImage(pic, (pic.width - 108 * s) / 2, (pic.height - 102 * s) / 2, 108 * s, 102 * s, 10, 10, 108, 102)
       art.needsUpdate = true
     }
-    pic.src = `shots/${['dead-air-board', 'crimson-warden', 'bloom-home', 'dead-air-menu', 'crimson-fire', 'pourdle-guesses', 'dead-air-desk'][i]}.webp`
+    pic.src = `shots/${['dead-air-board', 'crimson-warden', 'bloom-home', 'graves-farm', 'hive-pyreworm', 'pourdle-guesses', 'dead-air-desk'][i]}.webp`
 
     g.add(mesh(new T.PlaneGeometry(0.14, 0.165), surface(new T.MeshStandardMaterial({ map: art, roughness: 0.6, side: T.DoubleSide }), 'fine'), [0, -0.09, 0.006], [between(-0.12, 0.02), 0, 0]))
     g.add(box(0.012, 0.04, 0.012, wood, [0, -0.005, 0.01]))

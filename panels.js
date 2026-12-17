@@ -11,7 +11,9 @@ const uses = (games, tool) => games.filter(g => g.tools.includes(tool) || tool =
 
 const channels = [
   { name: 'Crimson Wood', clip: 'clips/crimson-wood.mp4', note: 'The title screen and a fight in the rain, recorded from the game.' },
-  { name: 'Dead Air', clip: 'clips/dead-air.mp4', note: 'Settling in at the start of night one, recorded from the game.' }
+  { name: 'Dead Air', clip: 'clips/dead-air.mp4', note: 'Settling in at the start of night one, recorded from the game.' },
+  { name: 'HIVE.exe', clip: 'clips/hive.mp4', note: 'Both regions and both bosses, recorded from the finished game.' },
+  { name: 'Seven Graves', clip: 'clips/seven-graves.mp4', note: 'The title screen, the farm and two of the towns, recorded from the game.' }
 ]
 
 export const widgets = {
@@ -137,6 +139,7 @@ export async function setChannel(i, hooks, box) {
 
     if (mine === turn) hooks.tune(texture, 1.42)
   } catch {
+    if (mine !== turn) return
     if (box) box.querySelector('[data-about]').textContent = 'This clip didn\'t load. Pick the channel again to retry.'
     delete clips[c.clip]
   }
