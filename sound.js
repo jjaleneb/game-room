@@ -218,6 +218,114 @@ export function makeSound(fallAt) {
       }
     },
 
+    // a plucked string: a short burst of noise that keeps echoing into a note
+
+    strum() {
+      if (!on) return
+
+      const rate = ctx.sampleRate
+      const b = ctx.createBuffer(1, rate * 2.6, rate)
+      const d = b.getChannelData(0)
+
+      // an a minor chord, low string first
+
+      ;[45, 52, 57, 60, 64].forEach((midi, k) => {
+        const size = Math.round(rate / (440 * Math.pow(2, (midi - 69) / 12)))
+        const ring = Float32Array.from({ length: size }, () => Math.random() * 2 - 1)
+        for (let i = Math.floor(k * 0.032 * rate), j = 0; i < d.length; i++, j++) {
+          const v = ring[j % size]
+          ring[j % size] = (v + ring[(j + 1) % size]) * 0.498
+          d[i] += v * 0.16
+        }
+      })
+      const s = ctx.createBufferSource()
+      s.buffer = b
+      chain(s, pass('lowpass', 3000), out)
+      s.start()
+    },
+
+    // a clock strikes once for each hour, up to twelve
+
+    chime(times) {
+      if (!on) return
+      for (let i = 0; i < times; i++) for (const [m, v] of [[67, 0.16], [79, 0.06], [86.3, 0.04]]) note(m, ctx.currentTime + i * 0.62, 1.5, v, 'sine', out)
+    },
+
+    whistle() {
+      if (!on) return
+
+      const now = ctx.currentTime
+      const o = ctx.createOscillator()
+      const g = level()
+      o.frequency.setValueAtTime(900, now)
+      o.frequency.exponentialRampToValueAtTime(2300, now + 0.7)
+      o.frequency.setValueAtTime(2300, now + 1.3)
+      o.frequency.exponentialRampToValueAtTime(1100, now + 1.9)
+      g.gain.setValueAtTime(0, now)
+      g.gain.linearRampToValueAtTime(0.06, now + 0.6)
+      g.gain.setValueAtTime(0.06, now + 1.3)
+      g.gain.linearRampToValueAtTime(0, now + 1.9)
+      chain(o, g, out)
+      o.start(now)
+      o.stop(now + 2)
+    },
+
+    thunder() {
+      if (!on) return
+
+      const b = ctx.createBuffer(1, ctx.sampleRate * 3.4, ctx.sampleRate)
+      const d = b.getChannelData(0)
+      let low = 0
+      for (let i = 0; i < d.length; i++) {
+        const t = i / ctx.sampleRate
+        low += (Math.random() * 2 - 1 - low) * 0.03
+        d[i] = low * 5 * Math.min(1, t * 14) * Math.exp(-t * 1.3) * (0.7 + 0.3 * Math.sin(t * 11))
+      }
+      const s = ctx.createBufferSource()
+      s.buffer = b
+      chain(s, pass('lowpass', 420), level(0.95), out)
+      s.start(ctx.currentTime + 0.35)
+    },
+
+    growl() {
+      if (!on) return
+      for (let i = 0; i < 9; i++) note(33 + i % 3, ctx.currentTime + i * 0.055, 0.16, 0.15, 'sawtooth', out)
+    },
+
+    boop(i) {
+      if (!on) return
+      note(72 + [0, 3, 5, 7, 10][i % 5], ctx.currentTime, 0.4, 0.2, 'sine', out)
+      note(84 + [0, 3, 5, 7, 10][i % 5], ctx.currentTime + 0.07, 0.3, 0.1, 'sine', out)
+    },
+
+    click() {
+      if (on) note(88, ctx.currentTime, 0.04, 0.12, 'square', out)
+    },
+
+    ping() {
+      if (!on) return
+      for (const [m, v] of [[91, 0.12], [97.4, 0.08], [103, 0.05]]) note(m + Math.random(), ctx.currentTime, 0.35, v, 'triangle', out)
+    },
+
+    // the same recipe seven graves uses: a crack of noise, a low thump and a tail
+
+    shot() {
+      if (!on) return
+
+      const b = ctx.createBuffer(1, ctx.sampleRate * 0.9, ctx.sampleRate)
+      const d = b.getChannelData(0)
+      let low = 0
+      for (let i = 0; i < d.length; i++) {
+        const t = i / ctx.sampleRate
+        low += (Math.random() * 2 - 1 - low) * 0.5
+        d[i] = low * Math.exp(-t * 30) * 0.8 + low * Math.exp(-t * 5) * 0.14 + Math.sin(377 * t) * Math.exp(-t * 14) * 0.5
+      }
+      const s = ctx.createBufferSource()
+      s.buffer = b
+      chain(s, level(0.5), out)
+      s.start()
+    },
+
     whoosh() {
       if (!on) return
 

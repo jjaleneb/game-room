@@ -1,5 +1,7 @@
 // the radio on the stump: turn the dial through static to find a station
 
+import { finds } from './finds.js'
+
 const low = 530
 const high = 1700
 
@@ -75,6 +77,7 @@ async function tune(box) {
 
   if (on && k > 0.45) {
     line.querySelector('b').textContent = s.name
+    if (s.at === 1340) finds.mark('station')
     line.querySelector('span').textContent = s.by
   }
 
