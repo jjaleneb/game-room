@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jalene's game room</title>
+<meta name="description" content="Games by Jalene Burrell, in a room you can look around.">
+<meta property="og:title" content="Jalene Burrell, game developer">
+<meta property="og:description" content="My games, in a cabin you can look around. Try to parry the knight.">
+<meta property="og:image" content="https://jjaleneb.github.io/game-room/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="menus.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="view" aria-hidden="true"></canvas>
+<div id="tags"></div>
+<span id="tip" aria-hidden="true"></span>
+
+<header>
+  <div class="who">
+    <h1>Jalene Burrell</h1>
+    <p>Game developer. Pick anything in the cabin to see what's behind it.</p>
+    <p class="first"><button data-step="0">See my best work: Dead Air</button></p>
+    <p class="me"><a href="https://github.com/jjaleneb">GitHub</a> <a href="https://www.linkedin.com/in/jaleneburrell">LinkedIn</a></p>
+  </div>
+  <div class="find" hidden>
+    <label for="search" class="sr">Search notes or type a command</label>
+    <input id="search" type="search" placeholder="Search notes" autocomplete="off">
+    <ul id="results" hidden></ul>
+  </div>
+  <div id="go" aria-label="Jump to"></div>
+  <nav aria-label="Views">
+    <button data-mode="room" aria-pressed="true">Room</button>
+    <button data-mode="notes" aria-pressed="false">Notes</button>
+    <button data-mode="list" aria-pressed="false">List</button>
+  </nav>
+  <div id="tools" hidden>
+    <button id="sound" aria-pressed="false" aria-label="Turn sound on" title="Turn sound on">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="waves" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg>
+    </button>
+    <button id="day" aria-pressed="false" aria-label="Switch to day" title="Switch to day">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z" fill="currentColor"/><g class="sun"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></g></svg>
+    </button>
+    <button id="photo" aria-label="Take a photo" title="Take a photo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.6l1.7-2.5h5.4L16.400 8H20v11H4z"/><circle cx="12" cy="13.300" r="3.400"/></svg>
+    </button>
+  </div>
+</header>
+
+<div id="kinds" role="group" aria-label="Show one kind of note" hidden></div>
+<section id="dash" aria-label="Map details" hidden></section>
+<button id="card" tabindex="-1" aria-hidden="true"></button>
+
+
+<section id="duel" aria-label="Parry the knight" hidden>
+  <div class="top">
+    <div class="score">
+    <div class="hearts" role="img"><i></i><i></i><i></i></div>
+    <div class="bar2" role="presentation"><i></i></div>
+    <p><b data-parries>0</b> parried, best <b data-best>0</b></p>
+    </div>
+    <button data-leave>Leave</button>
+  </div>
+  <p class="call" role="status"></p>
+  <div class="end">
+    <h2></h2>
+    <p></p>
+    <div class="go"><button data-again>Fight again</button><button data-leave>Leave</button></div>
+  </div>
+  <div class="low">
+    <p>Raise your shield just before the sword lands. <span class="keyed">Click, Space or F.</span></p>
+    <button id="block">Block</button>
+  </div>
+</section>
+
+<dialog id="shot" aria-label="Your photo">
+  <img alt="Your photo of the cabin">
+  <p>On a phone, press and hold the picture to save it.</p>
+  <div class="go"><a download="jalenes-cabin.jpg">Save photo</a><button>Close</button></div>
+  <small role="status"></small>
+</dialog>
+
+<dialog id="big" aria-label="Screenshot">
+  <img alt="">
+  <p></p>
+  <div class="go"><button data-way="-1">Previous</button><span></span><button data-way="1">Next</button><button data-shut>Close</button></div>
+</dialog>
+
+<main id="list" hidden></main>
+
+<aside id="panel" aria-label="Details" hidden>
+  <div class="bar">
+    <button id="crumb"></button>
+    <button id="close" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div id="content" tabindex="-1"></div>
+  <div id="path" role="group" aria-label="My best work" hidden></div>
+</aside>
+
+<div id="loading" role="status">
+  <p>Lighting the candles</p>
+  <div><i></i></div>
+</div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

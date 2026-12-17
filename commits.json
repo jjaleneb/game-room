@@ -1,0 +1,351 @@
+{
+ "saved": "2026-12-16",
+ "total": 57,
+ "days": {
+  "2026-12-15": 4,
+  "2026-12-14": 3,
+  "2026-12-11": 1,
+  "2026-12-10": 20,
+  "2026-12-09": 17,
+  "2026-11-28": 9,
+  "2026-11-27": 3
+ },
+ "recent": [
+  {
+   "repo": "dead-air",
+   "sha": "7e3159720fcab2ec2f1d76702bc2c46ca0710ebc",
+   "at": "2026-12-15T20:01:14-07:00",
+   "text": "Add the program log: station IDs, sponsor spots, wire reads and segues raise the ratings",
+   "name": "Dead Air",
+   "url": "https://github.com/jjaleneb/dead-air/commit/7e3159720fcab2ec2f1d76702bc2c46ca0710ebc"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "65249c60049649764da1a4d6007336f384ef0280",
+   "at": "2026-12-15T19:54:54-07:00",
+   "text": "Add ratings: share in the HUD, line items for requests, dead air, hang-ups and complaints, and the 5 AM overnight book",
+   "name": "Dead Air",
+   "url": "https://github.com/jjaleneb/dead-air/commit/65249c60049649764da1a4d6007336f384ef0280"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "0961fcd781b6b77a7de34de6118d5b24e970594c",
+   "at": "2026-12-14T22:17:45-07:00",
+   "text": "Turned up the menu sounds",
+   "name": "Dead Air",
+   "url": "https://github.com/jjaleneb/dead-air/commit/0961fcd781b6b77a7de34de6118d5b24e970594c"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "472529e9932711e37c7d5b3c9015720499321638",
+   "at": "2026-12-14T22:14:42-07:00",
+   "text": "Use Berlin Town by Kjartan Abel as the menu theme, edited to loop seamlessly",
+   "name": "Dead Air",
+   "url": "https://github.com/jjaleneb/dead-air/commit/472529e9932711e37c7d5b3c9015720499321638"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "c83bf9548d44f228234f4636a29688a8aa395172",
+   "at": "2026-12-14T22:05:31-07:00",
+   "text": "Replace menu sounds with CC0 8-bit recordings and add a pause sound",
+   "name": "Dead Air",
+   "url": "https://github.com/jjaleneb/dead-air/commit/c83bf9548d44f228234f4636a29688a8aa395172"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "6cf2ff36f6df48bc1cc7ec51fc4f80c3feb9eb0f",
+   "at": "2026-12-11T01:12:29-07:00",
+   "text": "Level every song to the same volume as heard through the radio filter",
+   "name": "Dead Air",
+   "url": "https://github.com/jjaleneb/dead-air/commit/6cf2ff36f6df48bc1cc7ec51fc4f80c3feb9eb0f"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "c6d0b3e282c53b3978b47ae00394edcfc7d6ee50",
+   "at": "2026-12-10T16:13:06-07:00",
+   "text": "Add blues, rock, rap and synth-pop songs by Kevin MacLeod (CC BY 4.0) to the record crate",
+   "name": "Dead Air",
+   "url": "https://github.com/jjaleneb/dead-air/commit/c6d0b3e282c53b3978b47ae00394edcfc7d6ee50"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "38f1232053d95b67dc3297942042f38b70156497",
+   "at": "2026-12-10T16:11:57-07:00",
+   "text": "Ad menu shows paid as soon as an ad ends; record crate list scrolls",
+   "name": "Dead Air",
+   "url": "https://github.com/jjaleneb/dead-air/commit/38f1232053d95b67dc3297942042f38b70156497"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "1598ec5a1741727033b7ee99eb12fd424988824b",
+   "at": "2026-12-10T15:47:00-07:00",
+   "text": "Update development status in README",
+   "name": "Dead Air",
+   "url": "https://github.com/jjaleneb/dead-air/commit/1598ec5a1741727033b7ee99eb12fd424988824b"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "f3957ede4bba7eb012bc3dc81edffe0b53bb351a",
+   "at": "2026-12-10T03:56:33-07:00",
+   "text": "Loop the menu theme (Forward loop mode) and start fullscreen with Auto resolution",
+   "name": "Dead Air",
+   "url": "https://github.com/jjaleneb/dead-air/commit/f3957ede4bba7eb012bc3dc81edffe0b53bb351a"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "0e57dcde3f4dfb47a75b01b3d0f35a3755f5fcfe",
+   "at": "2026-12-10T03:53:27-07:00",
+   "text": "Add Auto render resolution for Retina screens and loop the menu theme seamlessly",
+   "name": "Dead Air",
+   "url": "https://github.com/jjaleneb/dead-air/commit/0e57dcde3f4dfb47a75b01b3d0f35a3755f5fcfe"
+  },
+  {
+   "repo": "pourdle",
+   "sha": "10bbe0806a8b64ebb60a623136e33caf8f0c54ba",
+   "at": "2026-12-10T03:43:24-07:00",
+   "text": "Update README with game links",
+   "name": "Pourdle",
+   "url": "https://github.com/jjaleneb/pourdle/commit/10bbe0806a8b64ebb60a623136e33caf8f0c54ba"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "fd63425caa984f106439cad83cbec2aa01e87ab1",
+   "at": "2026-12-10T03:18:41-07:00",
+   "text": "Document the new night fields, the turntable and the credits",
+   "name": "Dead Air",
+   "url": "https://github.com/jjaleneb/dead-air/commit/fd63425caa984f106439cad83cbec2aa01e87ab1"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "ad55f804293432eb7976659f44cdd9e60ecd79c4",
+   "at": "2026-12-10T03:18:41-07:00",
+   "text": "Add the studio chair, yard props, station van, Ramblers poster, record sleeves, ceiling tiles, brick and eerie sounds",
+   "name": "Dead Air",
+   "url": "https://github.com/jjaleneb/dead-air/commit/ad55f804293432eb7976659f44cdd9e60ecd79c4"
+  }
+ ],
+ "stars": [
+  {
+   "repo": "dead-air",
+   "sha": "7e3159720f",
+   "at": "2026-12-15",
+   "text": "Add the program log: station IDs, sponsor spots, wire reads and segues raise the ratings"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "65249c6004",
+   "at": "2026-12-15",
+   "text": "Add ratings: share in the HUD, line items for requests, dead air, hang-ups and complaints, and the 5 AM overnight book"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "0961fcd781",
+   "at": "2026-12-14",
+   "text": "Turned up the menu sounds"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "472529e993",
+   "at": "2026-12-14",
+   "text": "Use Berlin Town by Kjartan Abel as the menu theme, edited to loop seamlessly"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "c83bf9548d",
+   "at": "2026-12-14",
+   "text": "Replace menu sounds with CC0 8-bit recordings and add a pause sound"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "6cf2ff36f6",
+   "at": "2026-12-11",
+   "text": "Level every song to the same volume as heard through the radio filter"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "c6d0b3e282",
+   "at": "2026-12-10",
+   "text": "Add blues, rock, rap and synth-pop songs by Kevin MacLeod (CC BY 4.0) to the record crate"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "38f1232053",
+   "at": "2026-12-10",
+   "text": "Ad menu shows paid as soon as an ad ends; record crate list scrolls"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "1598ec5a17",
+   "at": "2026-12-10",
+   "text": "Update development status in README"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "f3957ede4b",
+   "at": "2026-12-10",
+   "text": "Loop the menu theme (Forward loop mode) and start fullscreen with Auto resolution"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "0e57dcde3f",
+   "at": "2026-12-10",
+   "text": "Add Auto render resolution for Retina screens and loop the menu theme seamlessly"
+  },
+  {
+   "repo": "pourdle",
+   "sha": "10bbe0806a",
+   "at": "2026-12-10",
+   "text": "Update README with game links"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "fd63425caa",
+   "at": "2026-12-10",
+   "text": "Document the new night fields, the turntable and the credits"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "ad55f80429",
+   "at": "2026-12-10",
+   "text": "Add the studio chair, yard props, station van, Ramblers poster, record sleeves, ceiling tiles, brick and eerie sounds"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "7e23d3787e",
+   "at": "2026-12-10",
+   "text": "Loudness-normalise the songs to -16 LUFS and use their real lengths"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "5511f3ae51",
+   "at": "2026-12-09",
+   "text": "Move dead-air meter onto a desk riser and the cart machine back to the left"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "8717b5ffee",
+   "at": "2026-12-09",
+   "text": "Re-save Blender source compressed"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "8439b534d0",
+   "at": "2026-12-09",
+   "text": "Duck songs under callers, gate ads and wire, raise meter, darken paper text"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "a7deabdd7e",
+   "at": "2026-12-09",
+   "text": "Add walking, breaker job and transmitter tube job"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "a1113009f5",
+   "at": "2026-12-09",
+   "text": "Add outdoor set, back room, desk clutter and job props"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "3c54a1692c",
+   "at": "2026-12-09",
+   "text": "Add songs, ad beds, ambience and sound effects"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "afabd0e06c",
+   "at": "2026-12-09",
+   "text": "Add night scripts, call data, docs and generator tools"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "dcaeaace03",
+   "at": "2026-12-09",
+   "text": "Add models, textures, fonts and UI art"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "e91ab39ae3",
+   "at": "2026-12-09",
+   "text": "Add game scripts and booth/menu scenes"
+  },
+  {
+   "repo": "dead-air",
+   "sha": "5adcda8005",
+   "at": "2026-12-09",
+   "text": "Set up Godot project, audio buses and README"
+  },
+  {
+   "repo": "pourdle",
+   "sha": "3798d4d80a",
+   "at": "2026-11-28",
+   "text": "Fix letters in later words being compared to a one-word answer"
+  },
+  {
+   "repo": "pourdle",
+   "sha": "aa314573b4",
+   "at": "2026-11-28",
+   "text": "Center the results popup title and buttons"
+  },
+  {
+   "repo": "pourdle",
+   "sha": "6121b2db39",
+   "at": "2026-11-28",
+   "text": "Back to the header logo bar with a detailed martini glass"
+  },
+  {
+   "repo": "pourdle",
+   "sha": "b9dad63422",
+   "at": "2026-11-28",
+   "text": "Use the Pourdle logo banner in the header"
+  },
+  {
+   "repo": "pourdle",
+   "sha": "a8d0cbc7d2",
+   "at": "2026-11-28",
+   "text": "New martini glass logo in the header"
+  },
+  {
+   "repo": "pourdle",
+   "sha": "2888d5b821",
+   "at": "2026-11-28",
+   "text": "Switch to navy, teal and gold color palette"
+  },
+  {
+   "repo": "pourdle",
+   "sha": "0d9e5f87ad",
+   "at": "2026-11-28",
+   "text": "Add .nojekyll for GitHub Pages"
+  },
+  {
+   "repo": "pourdle",
+   "sha": "121d97cf46",
+   "at": "2026-11-28",
+   "text": "Add Pourdle game"
+  },
+  {
+   "repo": "pourdle",
+   "sha": "142735ca5e",
+   "at": "2026-11-28",
+   "text": "Initial commit"
+  },
+  {
+   "repo": "crimson-wood",
+   "sha": "840435df91",
+   "at": "2026-11-27",
+   "text": "Move the Blender models into a models folder"
+  },
+  {
+   "repo": "crimson-wood",
+   "sha": "cf41680443",
+   "at": "2026-11-27",
+   "text": "Add Crimson Wood: ASCII-rendered 3D action RPG"
+  },
+  {
+   "repo": "crimson-wood",
+   "sha": "9caf0ae2b6",
+   "at": "2026-11-27",
+   "text": "Initial commit"
+  }
+ ]
+}
