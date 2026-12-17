@@ -48,13 +48,17 @@ export function buildCans({ camera, hangout, sound, onChange, onEnd }) {
     g.shots--
     sound.shot()
 
-    if (g.shots <= 0) g.load = 1.1
+    if (g.shots <= 0) {
+      g.load = 1.1
+      setTimeout(() => g && sound.reload(), 500)
+    }
     return true
   }
 
   const refill = () => {
     if (!g || g.over || g.load > 0 || g.shots === cylinder) return
     g.load = 0.9
+    sound.reload()
     tell('load', 'Reloading')
   }
 

@@ -48,17 +48,19 @@ function build() {
   air.gain.value = 0
   cut.connect(top).connect(air).connect(ctx.destination)
 
-  // static
+  // static, recorded off a real radio. the file carries a little extra on both ends to hide the seam
 
-  const b = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate)
-  const d = b.getChannelData(0)
-  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (Math.random() < 0.0006 ? 1 : 0.32)
-  const noise = ctx.createBufferSource()
-  noise.buffer = b
-  noise.loop = true
   hiss = ctx.createGain()
-  noise.connect(hiss).connect(cut)
-  noise.start()
+  hiss.connect(cut)
+  fetch('audio/fx/static.mp3').then(r => r.arrayBuffer()).then(b => ctx.decodeAudioData(b)).then(b => {
+    const noise = ctx.createBufferSource()
+    noise.buffer = b
+    noise.loop = true
+    noise.loopStart = 0.3
+    noise.loopEnd = 3.6978
+    noise.connect(hiss)
+    noise.start(0, 0.3)
+  }).catch(() => {})
   song = ctx.createGain()
   song.gain.value = 0
   song.connect(cut)
@@ -85,7 +87,7 @@ async function tune(box) {
 
   const t = ctx.currentTime
   air.gain.setTargetAtTime(on ? 0.75 : 0, t, 0.05)
-  hiss.gain.setTargetAtTime(0.3 * (1 - k) + 0.018, t, 0.04)
+  hiss.gain.setTargetAtTime(1.1 * (1 - k) + 0.05, t, 0.04)
   song.gain.setTargetAtTime(k * k, t, 0.05)
 
   if (!on || !k || playing?.s === s) return

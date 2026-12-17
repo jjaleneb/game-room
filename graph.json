@@ -1013,7 +1013,7 @@
    "id": "sound-from-code",
    "title": "Sound from code",
    "type": "idea",
-   "body": "Three projects make their own sound.\n\n- [[music-with-no-files|Music with no files]] writes a soundtrack in the browser.\n- [[a-phone-ring-from-two-notes|A phone ring from two notes]] builds effects in Python.\n- This cabin's rain, fire and radio are made the same way. Turn the sound on and there's nothing to download."
+   "body": "Three projects make their own sound.\n\n- [[music-with-no-files|Music with no files]] writes a soundtrack in the browser.\n- [[a-phone-ring-from-two-notes|A phone ring from two notes]] builds effects in Python.\n- [[seven-graves|Seven Graves]] builds its gunshots and the whistle for the horse while it runs."
   },
   {
    "id": "web-games",
@@ -1509,6 +1509,10 @@
    "source": "a-phone-ring-from-two-notes",
    "target": "sound-from-code",
    "why": "Where a lot of the game's sounds started"
+  },
+  {
+   "source": "seven-graves",
+   "target": "sound-from-code"
   },
   {
    "source": "pourdle",
