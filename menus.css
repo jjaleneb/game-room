@@ -1,0 +1,453 @@
+/* the menus: windows from an old console, in the cabin's green, seen on the same tape */
+
+:root {
+  --edge: #6f9c72;
+  --shade: #050c08;
+  --bevel: var(--edge) #274632 #274632 var(--edge);
+  --lines: repeating-linear-gradient(#0000 0 2px, #0000002e 2px 4px);
+  --night: #11231a;
+  --deep: #091410;
+}
+
+body {
+  -webkit-font-smoothing: none;
+}
+
+b,
+strong {
+  font-weight: 400;
+}
+
+strong {
+  color: #fffbe0;
+}
+
+/* one faint set of scanlines over menus and cabin alike */
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: repeating-linear-gradient(#0000 0 2px, #00000024 2px 4px);
+  pointer-events: none;
+}
+
+/* windows */
+
+nav,
+#tools,
+#kinds,
+#dash,
+#results,
+#big,
+#shot {
+  border: 2px solid;
+  border-color: var(--bevel);
+  border-radius: 0;
+  background: var(--lines), var(--night);
+  box-shadow: 0 0 0 2px var(--shade), 6px 6px 0 #02060499;
+}
+
+#panel {
+  border: 2px solid;
+  border-color: var(--bevel);
+  border-radius: 0;
+  background: var(--lines), var(--night);
+  box-shadow: 0 0 0 2px var(--shade), 8px 8px 0 #02060499;
+  animation: in 0.28s steps(5);
+}
+
+/* buttons stand out, and sink when they're chosen */
+
+nav button,
+#tools button,
+#kinds button,
+#dash .tabs button,
+.zooms button,
+.act,
+.go a,
+.chips button,
+.first button,
+#path button,
+#big button,
+#shot button,
+#duel button {
+  border: 2px solid;
+  border-color: var(--bevel);
+  border-radius: 0;
+}
+
+nav button,
+#tools button,
+#kinds button,
+.zooms button,
+#dash .tabs button {
+  border-color: #0000;
+}
+
+nav button:hover,
+#tools button:hover,
+#kinds button:hover,
+.zooms button:hover,
+#dash .tabs button:hover {
+  border-color: var(--bevel);
+  background: #1d3a28;
+}
+
+nav button[aria-pressed="true"],
+#kinds button[aria-pressed="true"],
+.zooms button[aria-pressed="true"],
+#dash .tabs button[aria-pressed="true"],
+.chips button[aria-pressed="true"] {
+  border-color: #577a45 #e2f5b4 #e2f5b4 #577a45;
+  background: var(--c);
+  color: var(--deep);
+}
+
+.chips button,
+.act.quiet,
+#path button,
+#big button,
+#shot button,
+.go a {
+  background: #1a3526;
+  color: var(--ink);
+}
+
+.first button,
+#path .next,
+.act:not(.quiet),
+.go a:first-child,
+#shot .go > :first-child {
+  border-color: #f0ffd0 #56763f #56763f #f0ffd0;
+  background: var(--c);
+  color: var(--deep);
+}
+
+.act:active,
+.go a:active,
+.first button:active,
+#path button:active,
+#big button:active,
+nav button:active {
+  border-color: #274632 var(--edge) var(--edge) #274632;
+  translate: 1px 1px;
+}
+
+.act:hover,
+.go a:hover,
+.chips button:hover,
+#path button:hover,
+#big button:hover,
+#shot button:hover {
+  filter: brightness(1.18);
+}
+
+/* the name, slightly out of line like a worn tape */
+
+h1 {
+  text-shadow: -2px 0 #e0574699, 2px 0 #43b7c799, 3px 3px 0 #02060499;
+}
+
+.who p {
+  max-width: 34ch;
+  line-height: 1.2;
+  text-shadow: 2px 2px 0 #020604;
+}
+
+.who .first button {
+  text-shadow: none;
+  box-shadow: 0 0 0 2px var(--shade), 4px 4px 0 #02060499;
+}
+
+body.day .who {
+  text-shadow: 2px 2px 0 #0b1911, -1px -1px 0 #0b1911, 1px -1px 0 #0b1911, -1px 1px 0 #0b1911;
+}
+
+#tools svg,
+.bar svg,
+[data-dash] svg {
+  shape-rendering: crispEdges;
+}
+
+/* the colored bar on a window breaks up into dots */
+
+.bar {
+  position: relative;
+  isolation: isolate;
+  border-bottom: 2px solid var(--shade);
+}
+
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 48px 0 45%;
+  z-index: -1;
+  background: conic-gradient(#0b191138 25%, #0000 0 50%, #0b191138 0 75%, #0000 0) 0 0 / 8px 8px;
+  -webkit-mask: linear-gradient(90deg, #0000, #000);
+  mask: linear-gradient(90deg, #0000, #000);
+}
+
+/* my name, every heading and the game titles in gothic, everything else in vcr */
+
+h1 {
+  margin-bottom: 10px;
+  font: 400 58px/0.9 var(--gothic);
+}
+
+h2 {
+  font: 400 42px/1 var(--gothic);
+}
+
+h3 {
+  font: 400 28px/1.05 var(--gothic);
+}
+
+h4 {
+  font: 400 22px/1.1 var(--gothic);
+}
+
+#dash h2 {
+  font: 400 24px/1 var(--gothic);
+}
+
+.bar #crumb {
+  font: 400 28px/1 var(--gothic);
+}
+
+#tags .game,
+#go button:not(.place) {
+  padding: 3px 12px 5px;
+  font: 400 27px/1 var(--gothic);
+}
+
+nav button {
+  font-size: 15px;
+}
+
+#kinds button {
+  padding: 0 7px;
+  font-size: 14px;
+}
+
+.zooms button {
+  padding: 0 4px;
+  font-size: 14px;
+}
+
+#dash th {
+  font-size: 12px;
+}
+
+#card b {
+  font: 400 25px/1.05 var(--gothic);
+}
+
+@media (max-width: 760px) {
+  h1 {
+    font-size: 37px;
+  }
+
+  h2 {
+    font-size: 37px;
+  }
+}
+
+/* names in the scene */
+
+#tags button {
+  border-radius: 0;
+  border-color: var(--c);
+  background: #08120ee6;
+  box-shadow: 2px 2px 0 #020604;
+}
+
+#tags .place {
+  border-color: #dcebc0 #5b7350 #5b7350 #dcebc0;
+  background: #24402d;
+  color: #eaf6d2;
+}
+
+#tags button:hover,
+#tags button.hot,
+#tags .place:hover,
+#tags .place.hot {
+  background: var(--c);
+  color: var(--deep);
+}
+
+#tags .place:hover,
+#tags .place.hot {
+  background: var(--lamp);
+}
+
+#card,
+#tip {
+  border: 2px solid;
+  border-color: var(--c);
+  border-radius: 0;
+  background: var(--lines), #091410f2;
+  box-shadow: 4px 4px 0 #02060499;
+}
+
+#card {
+  transition: opacity 0.2s steps(3);
+}
+
+/* wells hold things that aren't buttons */
+
+.zooms,
+.radio,
+.why-here,
+blockquote,
+pre,
+.pack pre,
+#search {
+  border: 2px solid;
+  border-color: #03080580 #35573f #35573f #03080580;
+  border-radius: 0;
+  background-color: var(--deep);
+}
+
+.shots button,
+.compare img,
+.show,
+.show video,
+#big img {
+  border-radius: 0;
+}
+
+.shots button {
+  border: 2px solid var(--line);
+}
+
+.shots button:hover {
+  border-color: var(--c);
+}
+
+h2,
+h3 {
+  text-shadow: 2px 2px 0 var(--shade);
+}
+
+/* sliders and scrollbars drawn square */
+
+.radio input {
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+}
+
+.radio input::-webkit-slider-runnable-track {
+  height: 12px;
+  border: 2px solid;
+  border-color: #030805 #35573f #35573f #030805;
+  background: repeating-linear-gradient(90deg, #ffc46b66 0 2px, #0000 2px 10px);
+}
+
+.radio input::-moz-range-track {
+  height: 12px;
+  border: 2px solid #35573f;
+  background: #030805;
+}
+
+.radio input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 32px;
+  margin-top: -12px;
+  border: 2px solid;
+  border-color: #fff0c8 #8a5a18 #8a5a18 #fff0c8;
+  border-radius: 0;
+  background: #ffc46b;
+}
+
+.radio input::-moz-range-thumb {
+  width: 12px;
+  height: 30px;
+  border: 2px solid #8a5a18;
+  border-radius: 0;
+  background: #ffc46b;
+}
+
+@media (pointer: fine) {
+  #content::-webkit-scrollbar,
+  #list::-webkit-scrollbar,
+  #results::-webkit-scrollbar {
+    width: 14px;
+  }
+
+  #content::-webkit-scrollbar-track,
+  #list::-webkit-scrollbar-track,
+  #results::-webkit-scrollbar-track {
+    background: var(--deep);
+  }
+
+  #content::-webkit-scrollbar-thumb,
+  #list::-webkit-scrollbar-thumb,
+  #results::-webkit-scrollbar-thumb {
+    border: 2px solid;
+    border-color: var(--bevel);
+    background: #2c5239;
+  }
+}
+
+/* a narrower window, like one beside a chat: less in the header, filters on two rows */
+
+@media (max-width: 1000px) and (min-width: 761px) {
+  header {
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+
+  body[data-mode="room"] header {
+    align-items: flex-start;
+  }
+
+  body[data-mode="notes"] .who p {
+    display: none;
+  }
+
+  body[data-mode="notes"] .who {
+    flex: 1 0 auto;
+  }
+
+  body[data-mode="notes"] header {
+    flex-wrap: wrap;
+  }
+
+  body[data-mode="notes"] .find {
+    order: 4;
+    flex: 0 1 300px;
+  }
+
+  h1 {
+    font-size: 44px;
+  }
+}
+
+@media (max-width: 1260px) and (min-width: 761px) {
+  #kinds {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: calc(100vw - 32px);
+  }
+
+  #kinds button {
+    min-height: 36px;
+    padding: 0 9px;
+    font-size: 14px;
+  }
+
+  #dash {
+    bottom: 116px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #panel {
+    animation: none;
+  }
+}
