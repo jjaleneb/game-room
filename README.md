@@ -1,6 +1,6 @@
 # game-room
 
-My portfolio: a small forest cabin where everything you click is a game I made, or part of how I made it.
+A small forest cabin where everything you click is a game I made, or part of how I made it.
 
 **Visit it:** https://jjaleneb.github.io/game-room/
 
