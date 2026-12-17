@@ -1,0 +1,2042 @@
+{
+ "nodes": [
+  {
+   "id": "an-old-site-anyone-can-use",
+   "title": "An old site anyone can use",
+   "game": "bloom-and-vine",
+   "type": "design",
+   "body": "It looks like 1999 and shouldn't work like it. You can play with only a keyboard, new chat messages are announced to screen readers, and movement calms down if your system asks for that."
+  },
+  {
+   "id": "bloom-and-vine",
+   "title": "Bloom & Vine",
+   "game": "bloom-and-vine",
+   "type": "game",
+   "shots": [
+    "shots/bloom-home.webp | The gardening club's homepage",
+    "shots/bloom-chat.webp | The chat room",
+    "shots/bloom-mail.webp | HomeTown Mail"
+   ],
+   "numbers": [
+    "3 | connected sites",
+    "8 | nights of chat",
+    "0 | sound files, since the music is made in the browser"
+   ],
+   "tagline": "A narrative horror story hidden inside a 1999 gardening community's homepage.",
+   "status": "Finished.",
+   "tools": [
+    "HTML"
+   ],
+   "play": "https://bloom-and-vine.neocities.org/",
+   "body": "An alternate reality game that plays entirely in the browser. It looks like an old hobby site that someone forgot to take down.\n\n[[the-website-is-the-level|The website is the level]] explains the idea, and [[borrowing-from-1999|Borrowing from 1999]] covers the details that sell it."
+  },
+  {
+   "id": "borrowing-from-1999",
+   "title": "Borrowing from 1999",
+   "game": "bloom-and-vine",
+   "type": "visuals",
+   "body": "The site claims to be best viewed in Netscape 4.0. It has a visitor counter, a webring, room rules and a chat room that closed long ago.\n\nThose details are funny first. They're also why you believe the people."
+  },
+  {
+   "id": "clues-that-play-fair",
+   "title": "Clues that play fair",
+   "game": "bloom-and-vine",
+   "type": "design",
+   "body": "There's no gore and nothing jumps out. The horror is in small wrong details, and in messages that read differently the second time.\n\nThe clues repeat on purpose, so someone paying attention can work it out early."
+  },
+  {
+   "id": "eight-nights-of-chat",
+   "title": "Eight nights of chat",
+   "game": "bloom-and-vine",
+   "type": "design",
+   "shots": [
+    "shots/bloom-chat.webp | The chat room"
+   ],
+   "body": "Most of the story happens in a chat room, over eight nights that branch with what you say. You get to know the regulars before anything goes wrong.\n\nThe scripts are pure data. The engine that plays them doesn't know what any of it means, so a change to the story never touches the logic."
+  },
+  {
+   "id": "mail-that-arrives-on-its-own",
+   "title": "Mail that arrives on its own",
+   "game": "bloom-and-vine",
+   "type": "system",
+   "shots": [
+    "shots/bloom-mail.webp | HomeTown Mail"
+   ],
+   "body": "A webmail inbox unlocks later. Messages show up on timers, when something else has happened, or by the real clock on your wall, against a calendar set in early 2000."
+  },
+  {
+   "id": "music-with-no-files",
+   "title": "Music with no files",
+   "game": "bloom-and-vine",
+   "type": "audio",
+   "body": "The ambient soundtrack is generated in the browser while you read. There isn't one audio file in the project.\n\nIt's written with the Web Audio API."
+  },
+  {
+   "id": "puzzles-you-can-t-peek-at",
+   "title": "Puzzles you can't peek at",
+   "game": "bloom-and-vine",
+   "type": "system",
+   "body": "Anyone can read a web page's source, which is a problem when the page is the game. The password in one puzzle is stored hashed, so looking at the code doesn't give it away.\n\nSaves carry a version number, so an update doesn't break a story someone's halfway through."
+  },
+  {
+   "id": "tests-that-play-the-game",
+   "title": "Tests that play the game",
+   "game": "bloom-and-vine",
+   "type": "process",
+   "body": "A branching story has far more paths than anyone will click through by hand. So scripts play the whole thing from start to finish in Node.js, and others check the layout at desktop and phone sizes with Playwright."
+  },
+  {
+   "id": "the-website-is-the-level",
+   "title": "The website is the level",
+   "game": "bloom-and-vine",
+   "type": "design",
+   "shots": [
+    "shots/bloom-home.webp | The homepage"
+   ],
+   "body": "There's no game window and no instructions. You read the site the way you'd read any other one, and the story is in what its members wrote.\n\nIt's all plain web pages, so it sits with [[pourdle|Pourdle]] under [[web-games|Web games]]."
+  },
+  {
+   "id": "about-me",
+   "title": "About me",
+   "type": "place",
+   "place": "about",
+   "tagline": "Hi, I'm Jalene. I make games, and programming them is my favorite part.",
+   "github": "https://github.com/jjaleneb",
+   "linkedin": "https://www.linkedin.com/in/jaleneburrell",
+   "body": "I study informatics at Arizona State University. What pulls me in is the system underneath: how a parry gets timed, how a night of phone calls is scheduled, how one word is scored against another.\n\nA lot of what I make leans toward horror, or at least toward something slightly off. I've worked in [[godot|Godot]], [[gamemaker|GameMaker]], C++ and plain JavaScript, alone and on a team.\n\nI'm looking for internships in game development and software engineering."
+  },
+  {
+   "id": "code-highlights",
+   "title": "Code highlights",
+   "type": "place",
+   "place": "code",
+   "tagline": "Four pieces of code from my games, and the problem each one solves.",
+   "body": "### Turning brightness into a character\n\nEvery frame of [[crimson-wood|Crimson Wood]] is redrawn as text. Once a cell isn't an edge, its brightness picks one of 16 steps, and its material picks which set of characters those steps come from.\n\n```cpp\nint level = int(clamp(pow(lum, 1.5), 0.0, 0.999) * 16.0);\nint row = int(mid) * 2 + (mc.y < 0.75 ? 1 : 0);\nglyph = lutGlyph(level, row);\n```\n\nMore in [[ascii-renderer|ASCII renderer]].\n\n### A parry that has to be earned\n\nThe shield has to be facing the blow, and raised less than 0.2 seconds ago. Anything older is an ordinary block that costs stamina.\n\n```cpp\nif (t->blockHeld < 0.2f && !finisher) {\n    sfx(S_PARRY, shieldPos, 1.0f);\n    burst(sparks, shieldPos, 26, 1.4f);\n    stagger(attacker, Vector3Negate(dir), 3.0f, 55);\n\n    // then freeze, shake and flash\n}\n```\n\nMore in [[parry-timing|Parry timing]].\n\n### A night that runs from a file\n\n[[dead-air|Dead Air]] sorts a night's events by time once, then only ever looks at the next one. The loop also catches up cleanly if several are due in the same frame.\n\n```gdscript\nwhile _next < _events.size() and _events[_next][\"at\"] <= elapsed:\n\t_run(_events[_next])\n\t_next += 1\n```\n\nMore in [[night-director|Night director]].\n\n### Scoring letters without counting twice\n\nIn [[pourdle|Pourdle]], leftover letters go into a pool. Each match takes one out, so a guess with three Es can't light up all of them when the answer has one.\n\n```js\nfor(let j=0;j<w.length;j++)if(w[j]===al[j]&&pool[w[j]]>0){st[i][j]='g';pool[w[j]]--}})\n```\n\nMore in [[scoring-a-guess|Scoring a guess]]."
+  },
+  {
+   "id": "inspirations",
+   "title": "Inspirations",
+   "type": "place",
+   "place": "shelf",
+   "tagline": "The games that got me started on mine.",
+   "body": "### Behind Crimson Wood\n\n- **Elden Ring.** The main one. It's where the timing, the weight and the lonely resting spots come from.\n- **A video of a 3D game drawn as text.** I wanted to know how it worked, so I built one. That became the [[ascii-renderer|ASCII renderer]].\n\n### Behind Seven Graves\n\n- **Red Dead Redemption 2.** The reason it's a western at all.\n- **Puppet Combo's games.** Proof that a PlayStation 1 look can still be frightening. See [[ps1-look|PS1 look]].\n- **God of War.** The level of detail I want underneath that look.\n\n### Behind Pourdle\n\n- **Wordle, Travle and Elementle.** Small daily games that respect your time."
+  },
+  {
+   "id": "mailbox",
+   "title": "Mailbox",
+   "type": "place",
+   "place": "mail",
+   "tagline": "Hiring, or just want to talk about a game? Write to me.",
+   "resume": "Jalene_Burrell_Resume.pdf",
+   "linkedin": "https://www.linkedin.com/in/jaleneburrell",
+   "github": "https://github.com/jjaleneb",
+   "body": "I'm looking for internships in game development and software engineering, remote or in person.\n\nI'm happiest writing gameplay and engine code. The [[parry-timing|Parry timing]] note is a good small example of how I work."
+  },
+  {
+   "id": "model-stand",
+   "title": "Model stand",
+   "type": "place",
+   "place": "stand",
+   "tagline": "Pick a model from my games and it turns on the stand. Drag to look around it.",
+   "body": "These are simplified so the cabin loads quickly. The triangle count is for the one in the game."
+  },
+  {
+   "id": "old-tv",
+   "title": "Old TV",
+   "type": "place",
+   "place": "tv",
+   "tagline": "Real gameplay from Dead Air and Crimson Wood.",
+   "body": ""
+  },
+  {
+   "id": "photos",
+   "title": "Photos",
+   "type": "place",
+   "place": "photos",
+   "tagline": "Screenshots from the games. Tap one to see it bigger.",
+   "body": ""
+  },
+  {
+   "id": "radio",
+   "title": "Radio",
+   "type": "place",
+   "place": "radio",
+   "tagline": "Turn the dial and see what's still on the air.",
+   "body": "This is the receiver from [[dead-air|Dead Air]], with the same rule for tuning: you have to land within 12 kHz of a station to hear it. Everything else is static.\n\nThe records are in the game too. They came out between 1909 and 1922, so they're in the public domain."
+  },
+  {
+   "id": "skills",
+   "title": "Skills",
+   "type": "place",
+   "place": "skills",
+   "tagline": "Every tool here was used on a game. Pick one to see which.",
+   "languages": [
+    "C++",
+    "GDScript",
+    "JavaScript",
+    "GML",
+    "GLSL",
+    "Python",
+    "HTML",
+    "CSS"
+   ],
+   "engines": [
+    "Godot",
+    "GameMaker",
+    "raylib"
+   ],
+   "tools": [
+    "Blender",
+    "Git"
+   ],
+   "body": ""
+  },
+  {
+   "id": "trunk",
+   "title": "Trunk",
+   "type": "place",
+   "place": "trunk",
+   "tagline": "Everything you can carry, fight or meet in Crimson Wood.",
+   "body": ""
+  },
+  {
+   "id": "wood-stove",
+   "title": "Wood stove",
+   "type": "place",
+   "place": "stove",
+   "tagline": "Ideas that kept the fire going instead of making it into a game.",
+   "body": "- **Two more regions in [[hive-exe|HIVE.exe]].** Four were planned. Two with finished bosses were better than four without.\n- **Characters and scrap collecting in HIVE.exe.** Both needed more time than they gave back.\n- **The robot's getaway ship.** Once the story shrank, the ending no longer needed it.\n- **Guessing countries in [[pourdle|Pourdle]].** It made the game about maps. Letters and labels kept it about drinks.\n- **Painted rooms in [[seven-graves|Seven Graves]].** They only worked from one camera angle, so the rooms are real 3D now.\n- **Computer-made door and tape sounds in [[dead-air|Dead Air]].** They sounded like a computer. Real recordings replaced them."
+  },
+  {
+   "id": "workbench",
+   "title": "Workbench",
+   "type": "place",
+   "place": "bench",
+   "tagline": "What I'm building right now.",
+   "body": "[[dead-air|Dead Air]] is on the bench. Nights 1 to 5 play from start to finish, and what's left is polish, playtesting and a release."
+  },
+  {
+   "id": "a-hud-made-of-text",
+   "title": "A HUD made of text",
+   "game": "crimson-wood",
+   "type": "visuals",
+   "shots": [
+    "shots/crimson-inventory.webp | The inventory"
+   ],
+   "source": "https://github.com/jjaleneb/crimson-wood/blob/840435df91f82389d2f7d7932d4f35a6163370e7/ascii3d.cpp#L2282",
+   "file": "ascii3d.cpp, line 2282",
+   "body": "The interface is part of the picture. Health bars, menus and the map are typed onto the same 10 pixel grid as the world, in the same font.\n\n```text\n[#######=......]\n```\n\nThe last filled cell switches to a lighter character for a partial amount, which makes the bar look smoother than it is."
+  },
+  {
+   "id": "a-forest-in-groves",
+   "title": "A forest in groves",
+   "game": "crimson-wood",
+   "type": "system",
+   "source": "https://github.com/jjaleneb/crimson-wood/blob/840435df91f82389d2f7d7932d4f35a6163370e7/ascii3d.cpp#L2899",
+   "file": "ascii3d.cpp, line 2899",
+   "body": "The wood isn't an even scatter. It's 30 groves of 6 to 16 trees, and each grove leans toward one species.\n\nTrees bunch near the middle of a grove and thin out at its edge. That leaves clearings nobody had to place by hand. Ferns go in the shade, wildflowers in the open, and mushrooms at the bases of trunks, mostly dead ones.\n\nRoads, buildings and water say no first, so nothing grows through the chapel floor."
+  },
+  {
+   "id": "a-map-you-uncover",
+   "title": "A map you uncover",
+   "game": "crimson-wood",
+   "type": "system",
+   "source": "https://github.com/jjaleneb/crimson-wood/blob/840435df91f82389d2f7d7932d4f35a6163370e7/ascii3d.cpp#L3841",
+   "file": "ascii3d.cpp, line 3841",
+   "body": "The world is split into 64 by 64 squares, and each one stays dark until you've been within about 20 meters of it.\n\nA square only remembers one thing: open ground, a few trees, thick woods, rocks or ruins. That's enough to draw the map as characters, and small enough to save as one long line of ones and zeros."
+  },
+  {
+   "id": "ascii-renderer",
+   "title": "ASCII renderer",
+   "game": "crimson-wood",
+   "type": "visuals",
+   "compare": [
+    "clips/crimson-wood-3d.webp",
+    "clips/crimson-wood-text.webp"
+   ],
+   "sides": [
+    "Plain 3D",
+    "What you see"
+   ],
+   "source": "https://github.com/jjaleneb/crimson-wood/blob/840435df91f82389d2f7d7932d4f35a6163370e7/ascii3d.cpp#L424",
+   "file": "ascii3d.cpp, line 424",
+   "body": "The scene renders normally first. A second pass splits the screen into cells and picks one character for each.\n\n- **Brightness** chooses from a ramp, and every material has its own. Metal climbs through `oe8Q$&#%@` while grass uses slashes and bars.\n- **Edges** come from a Sobel filter, then snap to one of eight strokes like `/`, `|` and `_`.\n- **Figures** split each cell into four smaller ones, so the knight reads sharper than the ground behind him.\n\nDark cells mostly stay empty. That empty space is what makes the lit parts stand out.\n\nThe mirror in this room runs a small version of the same idea. More in [[shaders|Shaders]]."
+  },
+  {
+   "id": "an-eight-minute-day",
+   "title": "An eight-minute day",
+   "game": "crimson-wood",
+   "type": "system",
+   "source": "https://github.com/jjaleneb/crimson-wood/blob/840435df91f82389d2f7d7932d4f35a6163370e7/ascii3d.cpp#L3980",
+   "file": "ascii3d.cpp, line 3980",
+   "body": "A full day takes eight minutes and starts in a grey morning, with slow light at dusk and dawn.\n\nSound follows it. Birds by day, insects by night, rain that gets heavier after dark, and drips inside the chapel. Thunder comes a moment after each lightning strike."
+  },
+  {
+   "id": "bleed-and-poison",
+   "title": "Bleed and poison",
+   "game": "crimson-wood",
+   "type": "system",
+   "source": "https://github.com/jjaleneb/crimson-wood/blob/840435df91f82389d2f7d7932d4f35a6163370e7/ascii3d.cpp#L1882",
+   "file": "ascii3d.cpp, line 1882",
+   "body": "Both fill a meter out of 100 instead of rolling a chance, so you can feel them coming.\n\n- **Bleed** bursts when it's full and takes a share of total health. Big enemies lose a smaller share.\n- **Poison** sets in for 18 seconds and ticks.\n\nStop landing hits and the meters wait two and a half seconds, then drain. Pressure matters more than one lucky hit."
+  },
+  {
+   "id": "crimson-wood",
+   "title": "Crimson Wood",
+   "game": "crimson-wood",
+   "type": "game",
+   "shots": [
+    "shots/crimson-title.webp | The title screen",
+    "shots/crimson-fire.webp | Blood Flame, in the middle of a fight",
+    "shots/crimson-fight.webp | Two against one in the rain",
+    "shots/crimson-warden.webp | The Crimson Warden, waiting in the chapel",
+    "shots/crimson-inventory.webp | The inventory, drawn in text too"
+   ],
+   "numbers": [
+    "10,325 | lines of C++ in one file",
+    "37 | models",
+    "89 | sound files",
+    "4 | weapons, each with its own special attack"
+   ],
+   "controls": [
+    "W A S D | Move",
+    "Shift | Run",
+    "Space | Attack, again to combo",
+    "F | Block, raised just in time to parry",
+    "Q | Dodge roll",
+    "X | The weapon's special attack",
+    "C and V | Cast, and switch what you cast",
+    "Z | Lock on",
+    "R | Drink a flask",
+    "G | Whistle for your horse",
+    "M | Map and fast travel"
+   ],
+   "compare": [
+    "clips/crimson-wood-3d.webp",
+    "clips/crimson-wood-text.webp"
+   ],
+   "sides": [
+    "Plain 3D",
+    "What you see"
+   ],
+   "tagline": "A 3D action RPG drawn entirely in text characters, set in a crimson forest.",
+   "status": "Playable on Windows and Mac.",
+   "tools": [
+    "C++",
+    "raylib",
+    "GLSL",
+    "Blender"
+   ],
+   "github": "https://github.com/jjaleneb/crimson-wood",
+   "body": "A knight of a fallen order, a crimson forest, and the Warden waiting in a ruined chapel. The world is real 3D, then a shader turns every frame into characters.\n\nStart with the [[ascii-renderer|ASCII renderer]]. The combat is built from [[parry-timing|Parry timing]], [[enemy-thinking|Enemy thinking]] and [[hit-feel|Hit feel]], and [[pose-blending|Pose blending]] holds the animation together."
+  },
+  {
+   "id": "deer-rabbits-and-crows",
+   "title": "Deer, rabbits and crows",
+   "game": "crimson-wood",
+   "type": "system",
+   "source": "https://github.com/jjaleneb/crimson-wood/blob/840435df91f82389d2f7d7932d4f35a6163370e7/ascii3d.cpp#L6725",
+   "file": "ascii3d.cpp, line 6725",
+   "body": "Each animal has one idea.\n\n- **Deer** graze, and bolt if you come within 8 meters, or 15 if you're running.\n- **Rabbits** sit still, then leave in a string of quick hops.\n- **Crows** burst upward, circle overhead, and only land again once you've gone.\n\nNone of them matter to the fight. They're there so the wood feels like it was doing something before you arrived."
+  },
+  {
+   "id": "dying-costs-something",
+   "title": "Dying costs something",
+   "game": "crimson-wood",
+   "type": "design",
+   "source": "https://github.com/jjaleneb/crimson-wood/blob/840435df91f82389d2f7d7932d4f35a6163370e7/ascii3d.cpp#L4155",
+   "file": "ascii3d.cpp, line 4155",
+   "body": "Fall, and your embers stay where you fell. You wake at the last resting place you used, with the wood full of enemies again, and one chance to walk back for them.\n\nResting heals you, refills your flasks and brings everyone else back too, so every rest is a decision.\n\nThe idea comes from Elden Ring, at a much smaller size."
+  },
+  {
+   "id": "enemy-thinking",
+   "title": "Enemy thinking",
+   "game": "crimson-wood",
+   "type": "system",
+   "source": "https://github.com/jjaleneb/crimson-wood/blob/840435df91f82389d2f7d7932d4f35a6163370e7/ascii3d.cpp#L2098",
+   "file": "ascii3d.cpp, line 2098",
+   "body": "Enemies follow short rules that add up to something that looks patient.\n\n- Out of range, they close in. In range with an attack on cooldown, they circle.\n- They get one roll per swing to raise a shield, so mashing attack doesn't force a block.\n- Heavy enemies sometimes hold at the top of a swing, which punishes dodging too early.\n- They can turn to track you only during the first part of a wind-up.\n\nThat last rule is what makes sidestepping fair."
+  },
+  {
+   "id": "four-cameras",
+   "title": "Four cameras",
+   "game": "crimson-wood",
+   "type": "system",
+   "source": "https://github.com/jjaleneb/crimson-wood/blob/840435df91f82389d2f7d7932d4f35a6163370e7/ascii3d.cpp#L4477",
+   "file": "ascii3d.cpp, line 4477",
+   "body": "One key cycles a follow camera, a close one over the shoulder, a high one, and first person.\n\nThe camera never snaps. It eases between views, leans toward your target when you're locked on, and pulls back on horseback so you can see where you're galloping.\n\nGo indoors and it rises to look over the walls, while the roof lifts off."
+  },
+  {
+   "id": "four-weapons",
+   "title": "Four weapons",
+   "game": "crimson-wood",
+   "type": "design",
+   "source": "https://github.com/jjaleneb/crimson-wood/blob/840435df91f82389d2f7d7932d4f35a6163370e7/ascii3d.cpp#L2451",
+   "file": "ascii3d.cpp, line 2451",
+   "body": "They all share one table, so a weapon is its trade-offs.\n\n- **Longsword** is the baseline for everything else.\n- **Ashen Greatsword** hits 1.75 times as hard and breaks poise, at 0.72 times the speed.\n- **Pilgrim's Spear** reaches furthest and builds poison.\n- **Bloodfang Dagger** swings half again as fast, does about half the damage, and builds bleed.\n\nEach has its own special move: a spin, a ground slam, a lunge and a flurry."
+  },
+  {
+   "id": "glow-over-text",
+   "title": "Glow over text",
+   "game": "crimson-wood",
+   "type": "visuals",
+   "shots": [
+    "shots/crimson-fire.webp | Blood Flame"
+   ],
+   "source": "https://github.com/jjaleneb/crimson-wood/blob/840435df91f82389d2f7d7932d4f35a6163370e7/ascii3d.cpp#L660",
+   "file": "ascii3d.cpp, line 660",
+   "body": "Characters are hard-edged, so candles and embers need something softer on top.\n\nThe scene shrinks to a quarter of its size, keeps only the bright parts, blurs sideways and then down, and gets added back over the letters. A second, dimmer copy fills the dark with a faint wash of color.\n\nRain, sparks and fireflies skip the text step and are drawn crisp."
+  },
+  {
+   "id": "grass-that-moves-aside",
+   "title": "Grass that moves aside",
+   "game": "crimson-wood",
+   "type": "visuals",
+   "source": "https://github.com/jjaleneb/crimson-wood/blob/840435df91f82389d2f7d7932d4f35a6163370e7/ascii3d.cpp#L8881",
+   "file": "ascii3d.cpp, line 8881",
+   "body": "Grass is drawn as thin lines over the characters instead of as characters.\n\n- Blades are placed from a hash of the world position, so they hold still when the camera moves.\n- Gusts cross the field as a wave, and each blade adds its own flutter.\n- You, enemies and horses push blades out of the way.\n- A blade that leans further gets shorter, because it bends instead of stretching.\n\nIt shares depth with the scene, so a tree still hides the grass behind it."
+  },
+  {
+   "id": "hit-feel",
+   "title": "Hit feel",
+   "game": "crimson-wood",
+   "type": "design",
+   "source": "https://github.com/jjaleneb/crimson-wood/blob/840435df91f82389d2f7d7932d4f35a6163370e7/ascii3d.cpp#L1812",
+   "file": "ascii3d.cpp, line 1812",
+   "body": "Three things happen when a blow lands: the game freezes for 0.07 seconds, the camera shakes, and the characters flash white on black for a couple of frames. A killing blow stretches the freeze to 0.13.\n\nAll of it lives in one small `Juice` struct, so any hit can ask for more or less.\n\n[[parry-timing|Parry timing]] freezes for slightly longer than a killing blow."
+  },
+  {
+   "id": "hooves-that-don-t-skate",
+   "title": "Hooves that don't skate",
+   "game": "crimson-wood",
+   "type": "system",
+   "source": "https://github.com/jjaleneb/crimson-wood/blob/840435df91f82389d2f7d7932d4f35a6163370e7/ascii3d.cpp#L1645",
+   "file": "ascii3d.cpp, line 1645",
+   "body": "Feet slide when an animation plays at its own speed. Here the body's speed drives the clip instead.\n\n```cpp\nconst float horseWalkStride = 1.45f;\nconst float horseGallopStride = 4.2f;\n```\n\nOne walk cycle covers 1.45 meters and one gallop covers 4.2, so each hoof lands where it should at any speed between."
+  },
+  {
+   "id": "mac-and-windows",
+   "title": "Mac and Windows",
+   "game": "crimson-wood",
+   "type": "process",
+   "source": "https://github.com/jjaleneb/crimson-wood/blob/840435df91f82389d2f7d7932d4f35a6163370e7/build_app.sh#L2",
+   "file": "build_app.sh, line 2",
+   "body": "I develop on a Mac, and most people who'd play it are on Windows, so the repository holds a ready-made Windows build next to one source file that compiles on both.\n\nOn the Mac side, a small script builds a proper app you can open with a double-click."
+  },
+  {
+   "id": "one-recording-twenty-footsteps",
+   "title": "One recording, twenty footsteps",
+   "game": "crimson-wood",
+   "type": "audio",
+   "source": "https://github.com/jjaleneb/crimson-wood/blob/840435df91f82389d2f7d7932d4f35a6163370e7/ascii3d.cpp#L1218",
+   "file": "ascii3d.cpp, line 1218",
+   "body": "Repeating one footstep sounds like a machine. Recording twenty separately is slow. So the game loads one recording of someone walking and cuts it up itself.\n\nIt measures loudness in 10 millisecond windows, marks each sudden jump as a new step, trims the silence after it and adds a tiny fade so the cut never clicks. Each step then plays with its pitch nudged by up to 6%."
+  },
+  {
+   "id": "outlines-made-of-slashes",
+   "title": "Outlines made of slashes",
+   "game": "crimson-wood",
+   "type": "visuals",
+   "source": "https://github.com/jjaleneb/crimson-wood/blob/840435df91f82389d2f7d7932d4f35a6163370e7/ascii3d.cpp#L491",
+   "file": "ascii3d.cpp, line 491",
+   "body": "Edges come from two tests. A Sobel filter finds sharp changes in brightness, and a second check compares each cell with its neighborhood so a smooth gradient doesn't count.\n\nEdges also appear wherever one material meets another, even if both are equally dark. That's what keeps the knight readable against a black tree.\n\nEach material draws its edges its own way: round brackets on cloth, underscores and bars on stone, slashes on grass."
+  },
+  {
+   "id": "parry-timing",
+   "title": "Parry timing",
+   "game": "crimson-wood",
+   "type": "system",
+   "source": "https://github.com/jjaleneb/crimson-wood/blob/840435df91f82389d2f7d7932d4f35a6163370e7/ascii3d.cpp#L2007",
+   "file": "ascii3d.cpp, line 2007",
+   "body": "A block raised less than 0.2 seconds before the blow lands becomes a parry. Holding the shield up early still works, but it costs stamina.\n\n```cpp\nif (t->blockHeld < 0.2f && !finisher) {\n    stagger(attacker, Vector3Negate(dir), 3.0f, 55);\n    juice.hitstop = 0.14f;\n}\n```\n\nCombo finishers can't be parried, so you still need the dodge roll. It's one half of [[hit-feel|Hit feel]]."
+  },
+  {
+   "id": "poise",
+   "title": "Poise",
+   "game": "crimson-wood",
+   "type": "system",
+   "source": "https://github.com/jjaleneb/crimson-wood/blob/840435df91f82389d2f7d7932d4f35a6163370e7/ascii3d.cpp#L1830",
+   "file": "ascii3d.cpp, line 1830",
+   "body": "Small enemies flinch at every hit. Heavy ones collect it. Each blow adds to a hidden total, and only when it passes their limit do they stagger.\n\nThat makes a fight with a brute about counting. The greatsword does 2.4 times the poise damage, so it gets there in far fewer swings."
+  },
+  {
+   "id": "pose-blending",
+   "title": "Pose blending",
+   "game": "crimson-wood",
+   "type": "system",
+   "source": "https://github.com/jjaleneb/crimson-wood/blob/840435df91f82389d2f7d7932d4f35a6163370e7/ascii3d.cpp#L980",
+   "file": "ascii3d.cpp, line 980",
+   "body": "The knight can walk, block and swing at once because poses are layered instead of swapped.\n\n1. Walking and running blend by speed.\n2. The shield pose covers the upper body through a per-bone mask.\n3. Attacks, rolls and hits fade in on top.\n\nThe models and animations come out of [[blender|Blender]] as glTF."
+  },
+  {
+   "id": "reflections-from-underground",
+   "title": "Reflections from underground",
+   "game": "crimson-wood",
+   "type": "visuals",
+   "source": "https://github.com/jjaleneb/crimson-wood/blob/840435df91f82389d2f7d7932d4f35a6163370e7/ascii3d.cpp#L4522",
+   "file": "ascii3d.cpp, line 4522",
+   "body": "Pools reflect the world by drawing it a second time from below the ground, at half size. The ground shader then samples that picture wherever there's water.\n\nFog, effects and anything far away are left out of the second drawing. That keeps the second drawing cheap."
+  },
+  {
+   "id": "saves-that-survive",
+   "title": "Saves that survive",
+   "game": "crimson-wood",
+   "type": "system",
+   "source": "https://github.com/jjaleneb/crimson-wood/blob/840435df91f82389d2f7d7932d4f35a6163370e7/ascii3d.cpp#L4246",
+   "file": "ascii3d.cpp, line 4246",
+   "body": "The save used to sit beside the program, so rebuilding the game could wipe it. Now it goes where each system keeps app data, and an old save gets carried over the first time.\n\nYour position is never stored. You always wake at your last resting place, which means there's no bad spot to load into.\n\nNewer versions added weapons, spells and the map, and older saves still open."
+  },
+  {
+   "id": "smaller-letters-for-people",
+   "title": "Smaller letters for people",
+   "game": "crimson-wood",
+   "type": "visuals",
+   "source": "https://github.com/jjaleneb/crimson-wood/blob/840435df91f82389d2f7d7932d4f35a6163370e7/ascii3d.cpp#L601",
+   "file": "ascii3d.cpp, line 601",
+   "body": "Any cell that touches a person, animal or pickup splits into four smaller ones. You read them first because they're made of finer marks than the ground.\n\nThe small cells can't use the normal font, so they use Tom Thumb, a 3 by 5 pixel font stored as one byte per row.\n\n```cpp\nbool isActor(float m) {\n    return m == 5.0 || m == 6.0 || m == 7.0 || m == 10.0 || m == 11.0;\n}\n```\n\nSmall cells pack about twice the ink into the same space, so they're toned down to match."
+  },
+  {
+   "id": "sounds-in-space",
+   "title": "Sounds in space",
+   "game": "crimson-wood",
+   "type": "audio",
+   "source": "https://github.com/jjaleneb/crimson-wood/blob/840435df91f82389d2f7d7932d4f35a6163370e7/ascii3d.cpp#L7837",
+   "file": "ascii3d.cpp, line 7837",
+   "body": "Every sound has a place. It fades to nothing by 34 meters and pans by where it would be on screen.\n\nGame code never plays a file directly. It says what happened and where, and the main loop picks a sample for it. That's how a blow on plate rings while the same blow on leather thuds.\n\nFootsteps check the ground first: stone in ruins, mud in the rain, grass everywhere else."
+  },
+  {
+   "id": "taming-a-horse",
+   "title": "Taming a horse",
+   "game": "crimson-wood",
+   "type": "design",
+   "source": "https://github.com/jjaleneb/crimson-wood/blob/840435df91f82389d2f7d7932d4f35a6163370e7/ascii3d.cpp#L6386",
+   "file": "ascii3d.cpp, line 6386",
+   "body": "Climb onto a wild horse and it bucks. You lean against it to keep your balance inside a small zone.\n\nTrust grows 12 points a second while you're centered and falls 6 when you're not. The zone shrinks as trust rises, so the last few seconds are the hardest. Lean too far and you're thrown.\n\nThe whole thing is one spring, one shove that keeps changing sides, and a number going up."
+  },
+  {
+   "id": "three-hit-combo",
+   "title": "Three-hit combo",
+   "game": "crimson-wood",
+   "type": "system",
+   "source": "https://github.com/jjaleneb/crimson-wood/blob/840435df91f82389d2f7d7932d4f35a6163370e7/ascii3d.cpp#L1091",
+   "file": "ascii3d.cpp, line 1091",
+   "body": "Overhead chop, sideways sweep, lunging thrust. Every swing is a row of numbers in a table: when the blade can hurt, when the next hit can start, and when you can roll out of it.\n\n```cpp\n{clips.slash, 23, 31, 30, 33, 20, 2.4f, 30, 3.2f, 14, 0},\n```\n\nThe first swing hurts from frame 23 to 31, lets the next one start at 30, and lets you roll at 33. If you press attack early, the game remembers it and chains.\n\nThe parry game in this cabin uses that same frame 23."
+  },
+  {
+   "id": "two-pictures-at-once",
+   "title": "Two pictures at once",
+   "game": "crimson-wood",
+   "type": "visuals",
+   "source": "https://github.com/jjaleneb/crimson-wood/blob/840435df91f82389d2f7d7932d4f35a6163370e7/ascii3d.cpp#L4491",
+   "file": "ascii3d.cpp, line 4491",
+   "body": "The scene draws into two images in one pass. One holds color. The other holds what each pixel is made of: cloth, stone, plate, bark, water.\n\nThe [[ascii-renderer|ASCII renderer]] reads both. Brightness picks how heavy a character is, and material picks which family it comes from, so a lit stone and a lit cloak don't turn into the same letters.\n\nDeep fog ignores the material and falls back to one plain ramp, which keeps the distance quiet."
+  },
+  {
+   "id": "walls-from-boxes-and-circles",
+   "title": "Walls from boxes and circles",
+   "game": "crimson-wood",
+   "type": "system",
+   "source": "https://github.com/jjaleneb/crimson-wood/blob/840435df91f82389d2f7d7932d4f35a6163370e7/ascii3d.cpp#L763",
+   "file": "ascii3d.cpp, line 763",
+   "body": "The chapel is a detailed model, and the game never collides with any of it. What you actually bump into is a short list of rectangles, circles and one half ring for the curved end.\n\nEverything slides along them instead of stopping dead, and huts, cabins and ruins work the same way."
+  },
+  {
+   "id": "what-the-fog-hides",
+   "title": "What the fog hides",
+   "game": "crimson-wood",
+   "type": "system",
+   "source": "https://github.com/jjaleneb/crimson-wood/blob/840435df91f82389d2f7d7932d4f35a6163370e7/ascii3d.cpp#L740",
+   "file": "ascii3d.cpp, line 740",
+   "body": "Fog is part of the mood, and it's also the budget. Each kind of plant has a distance past which the fog has swallowed it, so it stops being drawn.\n\n```cpp\nconst float propCull[propKinds] = {70.0f, 60.0f, 38.0f, 34.0f, 42.0f, 28.0f, 42.0f};\n```\n\nRocks last until 70 meters. Mushrooms are gone by 28."
+  },
+  {
+   "id": "a-desk-that-checks-itself",
+   "title": "A desk that checks itself",
+   "game": "dead-air",
+   "type": "system",
+   "source": "https://github.com/jjaleneb/dead-air/blob/7e3159720fcab2ec2f1d76702bc2c46ca0710ebc/tools/gen_booth.py#L422",
+   "file": "gen_booth.py, line 422",
+   "body": "The booth scene is written by a script. After placing everything, it checks its own work:\n\n- Do any two objects overlap?\n- Is everything that belongs on the desk actually touching it?\n- Does anything hang off the edge?\n\nIf something's wrong it refuses to save and says which object. A floating mug gets caught before it's ever in the game."
+  },
+  {
+   "id": "a-phone-ring-from-two-notes",
+   "title": "A phone ring from two notes",
+   "game": "dead-air",
+   "type": "audio",
+   "source": "https://github.com/jjaleneb/dead-air/blob/7e3159720fcab2ec2f1d76702bc2c46ca0710ebc/tools/gen_sfx.py#L11",
+   "file": "gen_sfx.py, line 11",
+   "body": "Many of the game's sounds began as math. A North American phone ring is two tones, 440 and 480 Hz together, chopped 20 times a second by the bell.\n\n```python\ns = (math.sin(2 * math.pi * 440 * t) + math.sin(2 * math.pi * 480 * t)) * 0.3\n```\n\nThe vinyl crackle and the needle skip are made in code too. Where a real recording worked better, like the tape rewinding, it replaced the synthetic one."
+  },
+  {
+   "id": "a-weak-signal",
+   "title": "A weak signal",
+   "game": "dead-air",
+   "type": "system",
+   "shots": [
+    "shots/dead-air-receiver.webp | The receiver"
+   ],
+   "source": "https://github.com/jjaleneb/dead-air/blob/7e3159720fcab2ec2f1d76702bc2c46ca0710ebc/scripts/dial_panel.gd#L188",
+   "file": "dial_panel.gd, line 188",
+   "body": "There's an AM receiver on the shelf. Between stations, words arrive with letters missing.\n\n```gdscript\nfor ch in text:\n    out += ch if ch == \" \" or rng.randf() < clarity else \"-\"\n```\n\nThe random numbers are seeded by the sentence itself. Hold the dial still and the same letters stay missing. Without that, the text would flicker and you'd read it by waiting."
+  },
+  {
+   "id": "am-radio-sound",
+   "title": "AM radio sound",
+   "game": "dead-air",
+   "type": "audio",
+   "source": "https://github.com/jjaleneb/dead-air/blob/7e3159720fcab2ec2f1d76702bc2c46ca0710ebc/docs/MUSIC.md#L16",
+   "file": "MUSIC.md, line 16",
+   "body": "Clean recordings sounded wrong coming from a 1340 AM station, so the fix lives on the audio bus instead of in the files.\n\n- The music bus cuts everything below 110 Hz and above 5.2 kHz.\n- Vinyl crackle plays under every song.\n- The needle skips at random, every 35 to 80 seconds.\n\nAny song dropped into the crate gets the old-radio sound automatically."
+  },
+  {
+   "id": "carts-that-jam",
+   "title": "Carts that jam",
+   "game": "dead-air",
+   "type": "design",
+   "shots": [
+    "shots/dead-air-carts.webp | The cart list"
+   ],
+   "source": "https://github.com/jjaleneb/dead-air/blob/7e3159720fcab2ec2f1d76702bc2c46ca0710ebc/scripts/broadcast.gd#L240",
+   "file": "broadcast.gd, line 240",
+   "body": "Ads pay for upgrades, but a cart can jam. The game decides the moment it starts whether it will, and hides the jam somewhere in the middle half so you can't predict it.\n\nA jammed cart is silent. That counts as dead air until you reach over and fix it."
+  },
+  {
+   "id": "dead-air",
+   "title": "Dead Air",
+   "game": "dead-air",
+   "type": "game",
+   "shots": [
+    "shots/dead-air-menu.webp | The title screen",
+    "shots/dead-air-booth.webp | The booth on night one",
+    "shots/dead-air-log.webp | The program log, with what's due and when",
+    "shots/dead-air-receiver.webp | The AM receiver",
+    "shots/dead-air-board.webp | The mixing board, under the desk lamp",
+    "shots/dead-air-desk.webp | Phone lines, the tape deck and the binder notes"
+   ],
+   "numbers": [
+    "7,227 | lines of GDScript",
+    "25 | records in the crate",
+    "53 | calls across five nights",
+    "89 | 3D models"
+   ],
+   "controls": [
+    "Mouse to a screen edge | Look around the booth",
+    "Left click | Use something on the desk",
+    "Esc | Pause and settings"
+   ],
+   "next": [
+    "Final sound mix",
+    "Playtesting",
+    "Release on itch.io"
+   ],
+   "clip": "clips/dead-air.mp4",
+   "tagline": "A liminal horror game about an overnight radio host and a rule binder that stops making sense.",
+   "status": "In development. Nights 1 to 5 are playable.",
+   "tools": [
+    "Godot",
+    "GDScript",
+    "Blender",
+    "Python"
+   ],
+   "github": "https://github.com/jjaleneb/dead-air",
+   "body": "You're the new overnight host at KVLT 1340 AM, working midnight to 5. Take calls, run the board, keep the log, and never leave dead air.\n\nThe booth runs on a few separate systems: [[night-director|Night director]] decides what happens and when, [[dead-air-meter|Dead air meter]] watches the broadcast, and [[seated-camera|Seated camera]] keeps the player in the chair. [[am-radio-sound|AM radio sound]] and the [[vhs-shader|VHS shader]] make it feel like an old recording."
+  },
+  {
+   "id": "dead-air-meter",
+   "title": "Dead air meter",
+   "game": "dead-air",
+   "type": "system",
+   "source": "https://github.com/jjaleneb/dead-air/blob/7e3159720fcab2ec2f1d76702bc2c46ca0710ebc/scripts/broadcast.gd#L3",
+   "file": "broadcast.gd, line 3",
+   "body": "The broadcast script always knows what's going out: a song, an ad, the host, a caller, or nothing. Nothing is the problem. On night one, 15 seconds of silence breaks the station's rule.\n\nA few details make it feel like a real board:\n\n- Putting a caller on during a song dips the record under their voice, then brings it back.\n- Starting one record right as another ends counts as a clean segue.\n- Ad carts can jam, and silence keeps counting until you fix it."
+  },
+  {
+   "id": "four-lines-and-a-hold-button",
+   "title": "Four lines and a hold button",
+   "game": "dead-air",
+   "type": "system",
+   "source": "https://github.com/jjaleneb/dead-air/blob/7e3159720fcab2ec2f1d76702bc2c46ca0710ebc/scripts/phone_system.gd#L7",
+   "file": "phone_system.gd, line 7",
+   "body": "Every call is always in one state: ringing, being screened, on hold, or on air. Each state lights its key on the desk differently, so you can read the whole board at a glance.\n\nA caller gives up after 20 seconds. Miss one and the log just says someone unknown rang.\n\n```gdscript\nenum LineState { IDLE, RINGING, SCREENING, HOLD, ON_AIR }\n```"
+  },
+  {
+   "id": "letters-with-a-voice",
+   "title": "Letters with a voice",
+   "game": "dead-air",
+   "type": "audio",
+   "source": "https://github.com/jjaleneb/dead-air/blob/7e3159720fcab2ec2f1d76702bc2c46ca0710ebc/scripts/dialogue_box.gd#L3",
+   "file": "dialogue_box.gd, line 3",
+   "body": "Dialogue types out a letter at a time with a small blip, and each speaker has their own color. Commas pause for a moment, and full stops pause for twice as long, like a breath.\n\nSome lines type slowly, with no blips at all."
+  },
+  {
+   "id": "menus-that-went-stale",
+   "title": "Menus that went stale",
+   "game": "dead-air",
+   "type": "process",
+   "source": "https://github.com/jjaleneb/dead-air/blob/7e3159720fcab2ec2f1d76702bc2c46ca0710ebc/docs/TODO.md#L40",
+   "file": "TODO.md, line 40",
+   "body": "Open the ads near the end of a song and they were all greyed out, because a record was playing. The song would end and they'd stay grey until you closed the menu and opened it again.\n\nEvery panel was built once, when it opened. Now an open panel listens for whatever it depends on and rebuilds itself, keeping your place in the list.\n\nThe record crate's countdown had the same problem, frozen at whatever it said when you opened it."
+  },
+  {
+   "id": "night-director",
+   "title": "Night director",
+   "game": "dead-air",
+   "type": "system",
+   "source": "https://github.com/jjaleneb/dead-air/blob/7e3159720fcab2ec2f1d76702bc2c46ca0710ebc/scripts/night_director.gd#L1",
+   "file": "night_director.gd, line 1",
+   "body": "Each night is a JSON file, so a new shift needs no new code. The director loads the file, runs a clock from midnight to 5 AM, and fires each event when its time comes.\n\n```json\n{ \"at\": \"01:15\", \"type\": \"ring\", \"line\": 3, \"call\": \"insomniac\" }\n```\n\n- Events can be calls, thoughts, wire bulletins or power cuts.\n- An event can wait on a flag, so a caller only rings back if you put them on air.\n- If a line is busy, the call tries again five seconds later.\n\nIt's part of [[dead-air|Dead Air]] and leans on the same idea as [[data-driven-design|Data-driven design]]."
+  },
+  {
+   "id": "one-panel-to-copy",
+   "title": "One panel to copy",
+   "game": "dead-air",
+   "type": "system",
+   "source": "https://github.com/jjaleneb/dead-air/blob/7e3159720fcab2ec2f1d76702bc2c46ca0710ebc/scripts/ui_panel.gd#L1",
+   "file": "ui_panel.gd, line 1",
+   "body": "The phone, the crate, the binder and the logbook are all the same panel underneath. One base class handles opening, closing, the Escape key and the frame, so each new one only describes what's inside.\n\nOne call switches a panel from smoked glass to paper with dark ink."
+  },
+  {
+   "id": "posters-drawn-in-python",
+   "title": "Posters drawn in Python",
+   "game": "dead-air",
+   "type": "visuals",
+   "source": "https://github.com/jjaleneb/dead-air/blob/7e3159720fcab2ec2f1d76702bc2c46ca0710ebc/tools/gen_textures.py#L1",
+   "file": "gen_textures.py, line 1",
+   "body": "The booth's wood grain, posters, ceiling tiles, stains and record sleeves are drawn by scripts using noise and simple shapes. The interface is too: smoked glass, amber corners, scanlines.\n\nChanging a poster means editing a line and running the script again. The textures only hold base colors. The warmth comes from the lights in the game."
+  },
+  {
+   "id": "records-old-enough-to-use",
+   "title": "Records old enough to use",
+   "game": "dead-air",
+   "type": "process",
+   "source": "https://github.com/jjaleneb/dead-air/blob/7e3159720fcab2ec2f1d76702bc2c46ca0710ebc/docs/MUSIC.md#L30",
+   "file": "MUSIC.md, line 30",
+   "body": "The older songs in the crate are real instrumental records from 1909 to 1922, in the public domain, from the Library of Congress. The newer ones are by Kevin MacLeod, under a license that asks for credit.\n\nEvery file has a line in the credits with its license and where it came from, so the repository can be public without worrying."
+  },
+  {
+   "id": "records-that-duck",
+   "title": "Records that duck",
+   "game": "dead-air",
+   "type": "audio",
+   "source": "https://github.com/jjaleneb/dead-air/blob/7e3159720fcab2ec2f1d76702bc2c46ca0710ebc/scripts/broadcast.gd#L80",
+   "file": "broadcast.gd, line 80",
+   "body": "Put a caller on air during a song and the record drops to about a fifth of its volume over 1.2 seconds, keeps playing under them, then comes back when they hang up.\n\nStart a record within two seconds of the last one ending and it counts as a clean segue. Pausing doesn't save you, because a lifted needle is still silence."
+  },
+  {
+   "id": "same-loudness-for-every-song",
+   "title": "Same loudness for every song",
+   "game": "dead-air",
+   "type": "audio",
+   "source": "https://github.com/jjaleneb/dead-air/blob/7e3159720fcab2ec2f1d76702bc2c46ca0710ebc/tools/level_songs.py#L1",
+   "file": "level_songs.py, line 1",
+   "body": "A rock track and a record from 1915 can measure equally loud and still sound different in the game, because the radio filter throws away the bass.\n\nSo a script measures each song through that same filter, sets them all to the same level, and limits the peaks. It always starts from the untouched originals, so running it again never wears a song down."
+  },
+  {
+   "id": "seated-camera",
+   "title": "Seated camera",
+   "game": "dead-air",
+   "type": "system",
+   "shots": [
+    "shots/dead-air-booth.webp | The view from the chair"
+   ],
+   "source": "https://github.com/jjaleneb/dead-air/blob/7e3159720fcab2ec2f1d76702bc2c46ca0710ebc/scripts/seated_camera.gd#L2",
+   "file": "seated_camera.gd, line 2",
+   "body": "The player never leaves the chair, so moving the mouse toward a screen edge turns the host's head. Yaw stops at 70 degrees and pitch is limited both ways, which means there's always something just out of view.\n\nEverything clickable shares one `Interactable` type. The camera finds what's under the cursor and highlights it, so a new desk prop works without touching the camera.\n\nBuilt in [[godot|Godot]]."
+  },
+  {
+   "id": "the-game-takes-its-own-screenshots",
+   "title": "The game takes its own screenshots",
+   "game": "dead-air",
+   "type": "process",
+   "source": "https://github.com/jjaleneb/dead-air/blob/7e3159720fcab2ec2f1d76702bc2c46ca0710ebc/scripts/booth.gd#L10",
+   "file": "booth.gd, line 10",
+   "body": "Drop a small request file in the project and the game starts, visits a list of camera angles, opens whichever menus I asked for, saves pictures and quits. Nothing it does touches my saves.\n\nIt makes it easy to compare the booth before and after a change to the lighting."
+  },
+  {
+   "id": "the-program-log",
+   "title": "The program log",
+   "game": "dead-air",
+   "type": "system",
+   "shots": [
+    "shots/dead-air-log.webp | The program log"
+   ],
+   "source": "https://github.com/jjaleneb/dead-air/blob/7e3159720fcab2ec2f1d76702bc2c46ca0710ebc/scripts/program_log.gd#L1",
+   "file": "program_log.gd, line 1",
+   "body": "A clipboard of things you're supposed to do tonight: read a station ID at one, play the diner's ad before it, get a bulletin on air by five.\n\nEach duty is a line in the night's file with a window of time. Do it in the window and the ratings go up.\n\n```json\n{\"id\": \"sid_1\", \"type\": \"station_id\", \"at\": \"01:00\"}\n```\n\nMiss the window and they go down."
+  },
+  {
+   "id": "the-ratings-book",
+   "title": "The ratings book",
+   "game": "dead-air",
+   "type": "design",
+   "source": "https://github.com/jjaleneb/dead-air/blob/7e3159720fcab2ec2f1d76702bc2c46ca0710ebc/data/ratings.json#L4",
+   "file": "ratings.json, line 4",
+   "body": "At 5 AM the overnight ratings are typed up and waiting. The station starts with a 3.0 share, up against three rivals.\n\n- A request played: up 0.15\n- A clean segue: up 0.03\n- Dead air: down 0.10\n- A request missed: down 0.15\n\nEvery number sits in one file, so balancing it means editing a list."
+  },
+  {
+   "id": "the-request-board",
+   "title": "The request board",
+   "game": "dead-air",
+   "type": "system",
+   "source": "https://github.com/jjaleneb/dead-air/blob/7e3159720fcab2ec2f1d76702bc2c46ca0710ebc/scripts/requests_panel.gd#L1",
+   "file": "requests_panel.gd, line 1",
+   "body": "When a caller asks for a record, it lands on a sticky note on the desk. Play it in time and it's crossed off. Play it late, play the wrong one, or forget, and the note says so.\n\nIt turns a line of dialogue into something you have to remember while three other things are ringing."
+  },
+  {
+   "id": "the-supply-catalog",
+   "title": "The supply catalog",
+   "game": "dead-air",
+   "type": "design",
+   "source": "https://github.com/jjaleneb/dead-air/blob/7e3159720fcab2ec2f1d76702bc2c46ca0710ebc/data/shop.json#L4",
+   "file": "shop.json, line 4",
+   "body": "Ad money buys things between shifts. Some change how the game plays: a better antenna, a second record crate, fresh cart tapes. Others only change the booth: a lava lamp, a potted plant, a red lamp shade."
+  },
+  {
+   "id": "the-teleprinter",
+   "title": "The teleprinter",
+   "game": "dead-air",
+   "type": "system",
+   "source": "https://github.com/jjaleneb/dead-air/blob/7e3159720fcab2ec2f1d76702bc2c46ca0710ebc/scripts/weather_wire.gd#L1",
+   "file": "weather_wire.gd, line 1",
+   "body": "Bulletins clatter in on a machine beside the desk, and its lamp stays lit until you've read them all on air.\n\nYou can't read over a record or a caller, so a bulletin is really a question about when you can afford to stop the music. The text is split at each sentence so it reads at a natural pace."
+  },
+  {
+   "id": "two-million-pixels",
+   "title": "Two million pixels",
+   "game": "dead-air",
+   "type": "system",
+   "source": "https://github.com/jjaleneb/dead-air/blob/7e3159720fcab2ec2f1d76702bc2c46ca0710ebc/scripts/settings.gd#L17",
+   "file": "settings.gd, line 17",
+   "body": "Full screen on a Retina display is four to five million pixels, and the booth lagged. Now the 3D view draws about two million at most and is scaled up, while the text stays at full resolution.\n\nLow, medium and high settings switch off whole effects, like ambient shadows, fog and reflections, instead of making everything slightly worse."
+  },
+  {
+   "id": "vhs-shader",
+   "title": "VHS shader",
+   "game": "dead-air",
+   "type": "visuals",
+   "compare": [
+    "clips/dead-air-clean.webp",
+    "clips/dead-air-tape.webp"
+   ],
+   "sides": [
+    "Tape off",
+    "Tape on"
+   ],
+   "source": "https://github.com/jjaleneb/dead-air/blob/7e3159720fcab2ec2f1d76702bc2c46ca0710ebc/shaders/film_post.gdshader#L2",
+   "file": "film_post.gdshader, line 2",
+   "body": "A screen shader drawn over the 3D booth but under the HUD, so the menus stay readable.\n\nReal tape keeps brightness sharp and smears color sideways. The shader copies that by converting each pixel to YIQ, blurring only the two color channels, and converting back. Line jitter, a slow tracking band, scanlines and grain go on top.\n\nOne value, `vhs_amount`, controls all of it, so the picture can get worse while you play.\n\nSee [[shaders|Shaders]] for the others."
+  },
+  {
+   "id": "basic-enemies",
+   "title": "Basic enemies",
+   "game": "hive-exe",
+   "type": "system",
+   "body": "I wrote the basic enemy behavior in GML, and worked on sprites and sounds."
+  },
+  {
+   "id": "cutting-scope",
+   "title": "Cutting scope",
+   "game": "hive-exe",
+   "type": "design",
+   "body": "The plan had four regions. The team cut it to two and trimmed the characters and story down with it.\n\nTwo regions with real boss fights beat four half-built ones, and the game shipped."
+  },
+  {
+   "id": "hive-exe",
+   "title": "HIVE.exe",
+   "game": "hive-exe",
+   "type": "game",
+   "numbers": [
+    "6 | levels, all designed by me",
+    "2 | regions",
+    "2 | bosses"
+   ],
+   "tagline": "A platformer about a robot who crash-lands on a planet infected by a virus.",
+   "status": "Finished. Made with a team.",
+   "tools": [
+    "GameMaker",
+    "GML",
+    "Git"
+   ],
+   "play": "https://angie-cote927.itch.io/hiveexe",
+   "body": "Cross two infected regions, beat two bosses, and get out before the virus takes you too.\n\nI designed all six levels, wrote the basic enemy behavior, and made the health bar and story screens. It's all in [[what-i-built-on-hive-exe|What I built on HIVE.exe]].\n\nThe fights are in [[two-bosses|Two bosses]]. [[cutting-scope|Cutting scope]] is how it got finished."
+  },
+  {
+   "id": "health-bar-and-story-screens",
+   "title": "Health bar and story screens",
+   "game": "hive-exe",
+   "type": "visuals",
+   "body": "I made the health bar, the intro, and the story screens that explain how the robot ended up here."
+  },
+  {
+   "id": "six-levels",
+   "title": "Six levels",
+   "game": "hive-exe",
+   "type": "design",
+   "body": "I designed every level in the game: two for each region, and a boss level to finish each one.\n\n- **Subzero Tundra:** two levels, then Tundrafin's arena\n- **Scorched Valley:** two levels, then Pyreworm's arena"
+  },
+  {
+   "id": "team-repo",
+   "title": "Team repo",
+   "game": "hive-exe",
+   "type": "process",
+   "body": "Everyone built a different part and merged through one shared Git repository, with people opening the same [[gamemaker|GameMaker]] project on Mac and Windows."
+  },
+  {
+   "id": "two-bosses",
+   "title": "Two bosses",
+   "game": "hive-exe",
+   "type": "design",
+   "body": "Each region is three rooms, and the third is the arena.\n\n- **Tundrafin**, in Subzero Tundra, is an ice fish that freezes you and floods the arena.\n- **Pyreworm**, in Scorched Valley, is a lava dragon that spawns wasps and changes form.\n\nBoth change the room you're fighting in, not only their own attacks."
+  },
+  {
+   "id": "what-i-built-on-hive-exe",
+   "title": "What I built on HIVE.exe",
+   "game": "hive-exe",
+   "type": "process",
+   "body": "HIVE.exe was a team project. These parts are mine:\n\n- **Level design:** all six levels, covered in [[six-levels|Six levels]].\n- **Enemies:** the basic enemy behavior, plus sprites and sounds. See [[basic-enemies|Basic enemies]].\n- **Interface:** the health bar, and the story and intro screens. See [[health-bar-and-story-screens|Health bar and story screens]]."
+  },
+  {
+   "id": "blender",
+   "title": "Blender",
+   "type": "idea",
+   "body": "Every 3D model starts here and leaves as glTF, whether it's headed for [[dead-air|Dead Air]], [[crimson-wood|Crimson Wood]] or [[seven-graves|Seven Graves]].\n\nThe radio desk and the knight in this room are the real game models."
+  },
+  {
+   "id": "data-driven-design",
+   "title": "Data-driven design",
+   "type": "idea",
+   "body": "Keep the content in data and the rules in code, so adding more of something doesn't mean touching the engine.\n\n- [[night-director|Night director]] reads each shift from JSON.\n- [[adding-a-drink|Adding a drink]] takes one line.\n- This site does it too. Every note here is a markdown file."
+  },
+  {
+   "id": "gamemaker",
+   "title": "GameMaker",
+   "type": "idea",
+   "body": "Used for [[hive-exe|HIVE.exe]]."
+  },
+  {
+   "id": "godot",
+   "title": "Godot",
+   "type": "idea",
+   "body": "Used for [[dead-air|Dead Air]] and [[seven-graves|Seven Graves]].\n\nBoth are first-person-scale horror with a retro look, so what works in one tends to help the other."
+  },
+  {
+   "id": "horror",
+   "title": "Horror",
+   "type": "idea",
+   "body": "Three games, three kinds of unease:\n\n- [[dead-air|Dead Air]] gives you rules, then makes you doubt them.\n- [[seven-graves|Seven Graves]] thins out the people you can count on.\n- [[bloom-and-vine|Bloom & Vine]] hides in something familiar."
+  },
+  {
+   "id": "made-by-rules",
+   "title": "Made by rules",
+   "type": "idea",
+   "body": "Write the rule once and let it make the thing.\n\n- [[a-forest-in-groves|A forest in groves]] plants a whole wood.\n- [[posters-drawn-in-python|Posters drawn in Python]] covers the walls of a radio booth.\n- [[same-drink-for-everyone|Same drink for everyone]] shuffles a list that comes out identical on every computer.\n\nRandom doesn't have to mean different every time."
+  },
+  {
+   "id": "remembering-players",
+   "title": "Remembering players",
+   "type": "idea",
+   "body": "Four games, four ways to save.\n\n- [[saves-that-survive|Saves that survive]] writes a file where the system expects it.\n- [[streaks-without-an-account|Streaks without an account]] keeps numbers in the browser.\n- [[puzzles-you-can-t-peek-at|Puzzles you can't peek at]] gives saves a version.\n- [[dead-air|Dead Air]] keeps a flag for things you've done, so a night can react to the one before."
+  },
+  {
+   "id": "shaders",
+   "title": "Shaders",
+   "type": "idea",
+   "body": "Two very different ways to age a picture:\n\n- [[vhs-shader|VHS shader]] damages the image the way tape would.\n- [[ascii-renderer|ASCII renderer]] throws the image away and redraws it as text."
+  },
+  {
+   "id": "sound-from-code",
+   "title": "Sound from code",
+   "type": "idea",
+   "body": "Three projects make their own sound.\n\n- [[music-with-no-files|Music with no files]] writes a soundtrack in the browser.\n- [[a-phone-ring-from-two-notes|A phone ring from two notes]] builds effects in Python.\n- This cabin's rain, fire and radio are made the same way. Turn the sound on and there's nothing to download."
+  },
+  {
+   "id": "web-games",
+   "title": "Web games",
+   "type": "idea",
+   "body": "Nothing to install, so anyone with a link can play. [[pourdle|Pourdle]] and [[bloom-and-vine|Bloom & Vine]] both work this way."
+  },
+  {
+   "id": "a-hint-you-have-to-earn",
+   "title": "A hint you have to earn",
+   "game": "pourdle",
+   "type": "design",
+   "source": "https://github.com/jjaleneb/pourdle/blob/10bbe0806a8b64ebb60a623136e33caf8f0c54ba/js/game.js#L97",
+   "file": "game.js, line 97",
+   "body": "After four guesses you can ask what the drink is usually used for. One hint a round, and using it shows in what you share.\n\nThe ABV row has arrows pointing up or down, so even a bad guess narrows things down."
+  },
+  {
+   "id": "adding-a-drink",
+   "title": "Adding a drink",
+   "game": "pourdle",
+   "type": "system",
+   "source": "https://github.com/jjaleneb/pourdle/blob/10bbe0806a8b64ebb60a623136e33caf8f0c54ba/js/drinks.js#L2",
+   "file": "drinks.js, line 2",
+   "body": "Every drink is one line: name, brand, type, flavor, ABV, country and hint. The search, the scoring and the hint all read from that line.\n\n```js\n['Malibu Peach','Malibu','Rum','peach',21,'BB','Fruity punches'],\n```\n\nSame approach as the night files in [[dead-air|Dead Air]]. See [[data-driven-design|Data-driven design]]."
+  },
+  {
+   "id": "bottles-drawn-in-code",
+   "title": "Bottles drawn in code",
+   "game": "pourdle",
+   "type": "visuals",
+   "source": "https://github.com/jjaleneb/pourdle/blob/10bbe0806a8b64ebb60a623136e33caf8f0c54ba/js/game.js#L151",
+   "file": "game.js, line 151",
+   "body": "The end screen shows a bottle, mug, can, wine glass or flute, depending on the drink. Each one is a few shapes written straight into the page.\n\nThe only image file in the whole game is the martini glass in the logo."
+  },
+  {
+   "id": "pourdle",
+   "title": "Pourdle",
+   "game": "pourdle",
+   "type": "game",
+   "shots": [
+    "shots/pourdle-guesses.webp | A round in practice mode",
+    "shots/pourdle-rules.webp | The rules"
+   ],
+   "numbers": [
+    "81 | drinks to guess",
+    "8 | guesses a round",
+    "313 | lines of JavaScript",
+    "0 | build steps"
+   ],
+   "tagline": "A daily guessing game for very specific drinks.",
+   "status": "Playable in the browser. For adults 21+.",
+   "tools": [
+    "JavaScript",
+    "HTML",
+    "CSS"
+   ],
+   "play": "https://jjaleneb.github.io/pourdle/",
+   "github": "https://github.com/jjaleneb/pourdle",
+   "body": "Guess the drink in eight tries. The name lights up like a word game, and the type, brand, flavor and ABV narrow it down.\n\n[[scoring-a-guess|Scoring a guess]] is the hard part. [[same-drink-for-everyone|Same drink for everyone]] covers the daily mode."
+  },
+  {
+   "id": "practice-comes-first",
+   "title": "Practice comes first",
+   "game": "pourdle",
+   "type": "design",
+   "source": "https://github.com/jjaleneb/pourdle/blob/10bbe0806a8b64ebb60a623136e33caf8f0c54ba/js/game.js#L214",
+   "file": "game.js, line 214",
+   "body": "Every visit opens on a random practice drink instead of the daily one. The daily only counts once, so there's room to learn the rules first.\n\nPractice rounds never touch your stats."
+  },
+  {
+   "id": "same-drink-for-everyone",
+   "title": "Same drink for everyone",
+   "game": "pourdle",
+   "type": "system",
+   "source": "https://github.com/jjaleneb/pourdle/blob/10bbe0806a8b64ebb60a623136e33caf8f0c54ba/js/game.js#L13",
+   "file": "game.js, line 13",
+   "body": "There's no server. The drink list is shuffled once with a fixed seed, and the number of days since launch picks the entry. Every browser does the same math and lands on the same drink.\n\nProgress and streaks stay in local storage."
+  },
+  {
+   "id": "scoring-a-guess",
+   "title": "Scoring a guess",
+   "game": "pourdle",
+   "type": "system",
+   "shots": [
+    "shots/pourdle-guesses.webp | A round in practice mode"
+   ],
+   "source": "https://github.com/jjaleneb/pourdle/blob/10bbe0806a8b64ebb60a623136e33caf8f0c54ba/js/game.js#L26",
+   "file": "game.js, line 26",
+   "body": "Drink names have different numbers of words, so letter-by-letter scoring falls apart. Malibu and Malibu Peach should share a word, not a row of lucky letters.\n\n1. Match whole words in the same spot and turn them green.\n2. Match whole words in a different spot and turn them blue.\n3. Score what's left by letter, taking each one out of a pool so nothing counts twice.\n\nExact letters claim from the pool before misplaced ones do."
+  },
+  {
+   "id": "sharing-without-spoiling",
+   "title": "Sharing without spoiling",
+   "game": "pourdle",
+   "type": "design",
+   "source": "https://github.com/jjaleneb/pourdle/blob/10bbe0806a8b64ebb60a623136e33caf8f0c54ba/js/game.js#L159",
+   "file": "game.js, line 159",
+   "body": "Copy your result and you get one row of squares per guess. The first few stand for the words in the name and the last four for type, brand, flavor and ABV.\n\nAnyone who's played can read how close you got, and nobody learns the drink."
+  },
+  {
+   "id": "streaks-without-an-account",
+   "title": "Streaks without an account",
+   "game": "pourdle",
+   "type": "system",
+   "source": "https://github.com/jjaleneb/pourdle/blob/10bbe0806a8b64ebb60a623136e33caf8f0c54ba/js/game.js#L114",
+   "file": "game.js, line 114",
+   "body": "There's no server and no login. The browser keeps how many you've played, your wins and your streak.\n\n```js\ns.streak = s.prevWin === prevDay() ? s.streak + 1 : 1\n```\n\nA streak only continues if your last win was yesterday, so the game has to ask for yesterday's date properly, across months and years."
+  },
+  {
+   "id": "typing-limon-finds-lim-n",
+   "title": "Typing limon finds Limón",
+   "game": "pourdle",
+   "type": "system",
+   "source": "https://github.com/jjaleneb/pourdle/blob/10bbe0806a8b64ebb60a623136e33caf8f0c54ba/js/game.js#L7",
+   "file": "game.js, line 7",
+   "body": "Nobody types accents on a phone. Every name is taken apart, its accents are thrown away, and what's left is compared.\n\n```js\nconst norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()\n```\n\nSpaces and punctuation go too, so you can find Jack Daniel's without the apostrophe. Searching a brand lists everything it makes."
+  },
+  {
+   "id": "modelling-cal",
+   "title": "Modelling Cal",
+   "game": "seven-graves",
+   "type": "visuals",
+   "body": "Cal is modelled by hand in [[blender|Blender]] from a character sheet. He's on screen for the whole game, so he's worth the time."
+  },
+  {
+   "id": "ps1-look",
+   "title": "PS1 look",
+   "game": "seven-graves",
+   "type": "visuals",
+   "body": "The starting point is the low-poly look of the first PlayStation, with more detail and life in it than the original hardware allowed.\n\nSpaces are modelled in full 3D instead of being painted for one camera angle. That takes longer, but the camera can go anywhere.\n\n[[dead-air|Dead Air]] gets its age from tape damage. This one gets it from the models."
+  },
+  {
+   "id": "seven-graves",
+   "title": "Seven Graves",
+   "game": "seven-graves",
+   "type": "game",
+   "tagline": "A psychological horror western about an outlaw whose gang is dying one by one.",
+   "status": "Early development.",
+   "tools": [
+    "Godot",
+    "Blender"
+   ],
+   "body": "You play Cal Mercer. The people he rode with keep turning up dead.\n\nThe look is covered in [[ps1-look|PS1 look]], and [[modelling-cal|Modelling Cal]] is about the lead."
+  }
+ ],
+ "links": [
+  {
+   "source": "bloom-and-vine",
+   "target": "the-website-is-the-level"
+  },
+  {
+   "source": "bloom-and-vine",
+   "target": "borrowing-from-1999"
+  },
+  {
+   "source": "pourdle",
+   "target": "the-website-is-the-level",
+   "why": "Both are plain web pages with nothing to install"
+  },
+  {
+   "source": "the-website-is-the-level",
+   "target": "web-games",
+   "why": "The page itself is what you play"
+  },
+  {
+   "source": "about-me",
+   "target": "godot"
+  },
+  {
+   "source": "about-me",
+   "target": "gamemaker"
+  },
+  {
+   "source": "code-highlights",
+   "target": "crimson-wood"
+  },
+  {
+   "source": "ascii-renderer",
+   "target": "code-highlights"
+  },
+  {
+   "source": "code-highlights",
+   "target": "parry-timing"
+  },
+  {
+   "source": "code-highlights",
+   "target": "dead-air"
+  },
+  {
+   "source": "code-highlights",
+   "target": "night-director"
+  },
+  {
+   "source": "code-highlights",
+   "target": "pourdle"
+  },
+  {
+   "source": "code-highlights",
+   "target": "scoring-a-guess"
+  },
+  {
+   "source": "ascii-renderer",
+   "target": "inspirations",
+   "why": "A video of 3D drawn as text started it"
+  },
+  {
+   "source": "inspirations",
+   "target": "ps1-look",
+   "why": "Puppet Combo's games showed this look can still scare"
+  },
+  {
+   "source": "mailbox",
+   "target": "parry-timing"
+  },
+  {
+   "source": "dead-air",
+   "target": "radio"
+  },
+  {
+   "source": "hive-exe",
+   "target": "wood-stove"
+  },
+  {
+   "source": "pourdle",
+   "target": "wood-stove"
+  },
+  {
+   "source": "seven-graves",
+   "target": "wood-stove"
+  },
+  {
+   "source": "dead-air",
+   "target": "wood-stove"
+  },
+  {
+   "source": "dead-air",
+   "target": "workbench",
+   "why": "It's the game on the bench right now"
+  },
+  {
+   "source": "ascii-renderer",
+   "target": "shaders",
+   "why": "It redraws the finished picture in a second pass"
+  },
+  {
+   "source": "ascii-renderer",
+   "target": "crimson-wood"
+  },
+  {
+   "source": "crimson-wood",
+   "target": "parry-timing"
+  },
+  {
+   "source": "crimson-wood",
+   "target": "enemy-thinking"
+  },
+  {
+   "source": "crimson-wood",
+   "target": "hit-feel"
+  },
+  {
+   "source": "crimson-wood",
+   "target": "pose-blending"
+  },
+  {
+   "source": "hit-feel",
+   "target": "parry-timing",
+   "why": "A parry freezes longer than a killing blow"
+  },
+  {
+   "source": "blender",
+   "target": "pose-blending",
+   "why": "The knight and his animations are made there"
+  },
+  {
+   "source": "ascii-renderer",
+   "target": "two-pictures-at-once",
+   "why": "The second picture tells it which characters to use"
+  },
+  {
+   "source": "dead-air",
+   "target": "night-director"
+  },
+  {
+   "source": "dead-air",
+   "target": "dead-air-meter"
+  },
+  {
+   "source": "dead-air",
+   "target": "seated-camera"
+  },
+  {
+   "source": "am-radio-sound",
+   "target": "dead-air"
+  },
+  {
+   "source": "dead-air",
+   "target": "vhs-shader"
+  },
+  {
+   "source": "data-driven-design",
+   "target": "night-director",
+   "why": "Each night is a JSON file, so a new shift needs no new code"
+  },
+  {
+   "source": "godot",
+   "target": "seated-camera",
+   "why": "The camera and its clickable props are built there"
+  },
+  {
+   "source": "shaders",
+   "target": "vhs-shader",
+   "why": "It ages the whole picture the way tape would"
+  },
+  {
+   "source": "hive-exe",
+   "target": "what-i-built-on-hive-exe"
+  },
+  {
+   "source": "hive-exe",
+   "target": "two-bosses"
+  },
+  {
+   "source": "cutting-scope",
+   "target": "hive-exe"
+  },
+  {
+   "source": "gamemaker",
+   "target": "team-repo",
+   "why": "The shared repository holds one GameMaker project"
+  },
+  {
+   "source": "six-levels",
+   "target": "what-i-built-on-hive-exe",
+   "why": "The biggest piece of my work"
+  },
+  {
+   "source": "basic-enemies",
+   "target": "what-i-built-on-hive-exe",
+   "why": "I wrote their behavior"
+  },
+  {
+   "source": "health-bar-and-story-screens",
+   "target": "what-i-built-on-hive-exe",
+   "why": "The interface work I did"
+  },
+  {
+   "source": "blender",
+   "target": "dead-air",
+   "why": "The radio booth is modelled there"
+  },
+  {
+   "source": "blender",
+   "target": "crimson-wood",
+   "why": "The knight is modelled there"
+  },
+  {
+   "source": "blender",
+   "target": "seven-graves",
+   "why": "Its characters are modelled there"
+  },
+  {
+   "source": "adding-a-drink",
+   "target": "data-driven-design",
+   "why": "One line of data adds a drink"
+  },
+  {
+   "source": "gamemaker",
+   "target": "hive-exe",
+   "why": "The whole game is built in it"
+  },
+  {
+   "source": "dead-air",
+   "target": "godot",
+   "why": "Runs on this engine"
+  },
+  {
+   "source": "godot",
+   "target": "seven-graves",
+   "why": "Runs on this engine"
+  },
+  {
+   "source": "dead-air",
+   "target": "horror",
+   "why": "It gives you rules, then makes you doubt them"
+  },
+  {
+   "source": "horror",
+   "target": "seven-graves",
+   "why": "It thins out the people you can count on"
+  },
+  {
+   "source": "bloom-and-vine",
+   "target": "horror",
+   "why": "It hides in something familiar"
+  },
+  {
+   "source": "a-forest-in-groves",
+   "target": "made-by-rules",
+   "why": "The whole wood is planted by code"
+  },
+  {
+   "source": "made-by-rules",
+   "target": "posters-drawn-in-python",
+   "why": "Textures you can regenerate"
+  },
+  {
+   "source": "made-by-rules",
+   "target": "same-drink-for-everyone",
+   "why": "A fixed shuffle everyone shares"
+  },
+  {
+   "source": "remembering-players",
+   "target": "saves-that-survive",
+   "why": "One of four ways my games save"
+  },
+  {
+   "source": "remembering-players",
+   "target": "streaks-without-an-account",
+   "why": "Everything stays in the browser"
+  },
+  {
+   "source": "puzzles-you-can-t-peek-at",
+   "target": "remembering-players",
+   "why": "Saves know which version made them"
+  },
+  {
+   "source": "dead-air",
+   "target": "remembering-players",
+   "why": "Each night remembers the last"
+  },
+  {
+   "source": "music-with-no-files",
+   "target": "sound-from-code",
+   "why": "Written live with the Web Audio API"
+  },
+  {
+   "source": "a-phone-ring-from-two-notes",
+   "target": "sound-from-code",
+   "why": "Where a lot of the game's sounds started"
+  },
+  {
+   "source": "pourdle",
+   "target": "web-games",
+   "why": "Anyone with a link can play"
+  },
+  {
+   "source": "bloom-and-vine",
+   "target": "web-games",
+   "why": "Anyone with a link can play"
+  },
+  {
+   "source": "adding-a-drink",
+   "target": "dead-air",
+   "why": "Its night files work the same way"
+  },
+  {
+   "source": "pourdle",
+   "target": "scoring-a-guess"
+  },
+  {
+   "source": "pourdle",
+   "target": "same-drink-for-everyone"
+  },
+  {
+   "source": "blender",
+   "target": "modelling-cal",
+   "why": "Cal is modelled by hand there"
+  },
+  {
+   "source": "dead-air",
+   "target": "ps1-look",
+   "why": "Both look old: one through tape, one through its models"
+  },
+  {
+   "source": "ps1-look",
+   "target": "seven-graves"
+  },
+  {
+   "source": "modelling-cal",
+   "target": "seven-graves"
+  },
+  {
+   "source": "an-old-site-anyone-can-use",
+   "target": "bloom-and-vine"
+  },
+  {
+   "source": "bloom-and-vine",
+   "target": "clues-that-play-fair"
+  },
+  {
+   "source": "bloom-and-vine",
+   "target": "eight-nights-of-chat"
+  },
+  {
+   "source": "bloom-and-vine",
+   "target": "mail-that-arrives-on-its-own"
+  },
+  {
+   "source": "bloom-and-vine",
+   "target": "music-with-no-files"
+  },
+  {
+   "source": "bloom-and-vine",
+   "target": "puzzles-you-can-t-peek-at"
+  },
+  {
+   "source": "bloom-and-vine",
+   "target": "tests-that-play-the-game"
+  },
+  {
+   "source": "a-hud-made-of-text",
+   "target": "crimson-wood"
+  },
+  {
+   "source": "a-forest-in-groves",
+   "target": "crimson-wood"
+  },
+  {
+   "source": "a-map-you-uncover",
+   "target": "crimson-wood"
+  },
+  {
+   "source": "an-eight-minute-day",
+   "target": "crimson-wood"
+  },
+  {
+   "source": "bleed-and-poison",
+   "target": "crimson-wood"
+  },
+  {
+   "source": "crimson-wood",
+   "target": "deer-rabbits-and-crows"
+  },
+  {
+   "source": "crimson-wood",
+   "target": "dying-costs-something"
+  },
+  {
+   "source": "crimson-wood",
+   "target": "four-cameras"
+  },
+  {
+   "source": "crimson-wood",
+   "target": "four-weapons"
+  },
+  {
+   "source": "crimson-wood",
+   "target": "glow-over-text"
+  },
+  {
+   "source": "crimson-wood",
+   "target": "grass-that-moves-aside"
+  },
+  {
+   "source": "crimson-wood",
+   "target": "hooves-that-don-t-skate"
+  },
+  {
+   "source": "crimson-wood",
+   "target": "mac-and-windows"
+  },
+  {
+   "source": "crimson-wood",
+   "target": "one-recording-twenty-footsteps"
+  },
+  {
+   "source": "crimson-wood",
+   "target": "outlines-made-of-slashes"
+  },
+  {
+   "source": "crimson-wood",
+   "target": "poise"
+  },
+  {
+   "source": "crimson-wood",
+   "target": "reflections-from-underground"
+  },
+  {
+   "source": "crimson-wood",
+   "target": "saves-that-survive"
+  },
+  {
+   "source": "crimson-wood",
+   "target": "smaller-letters-for-people"
+  },
+  {
+   "source": "crimson-wood",
+   "target": "sounds-in-space"
+  },
+  {
+   "source": "crimson-wood",
+   "target": "taming-a-horse"
+  },
+  {
+   "source": "crimson-wood",
+   "target": "three-hit-combo"
+  },
+  {
+   "source": "crimson-wood",
+   "target": "two-pictures-at-once"
+  },
+  {
+   "source": "crimson-wood",
+   "target": "walls-from-boxes-and-circles"
+  },
+  {
+   "source": "crimson-wood",
+   "target": "what-the-fog-hides"
+  },
+  {
+   "source": "a-desk-that-checks-itself",
+   "target": "dead-air"
+  },
+  {
+   "source": "a-phone-ring-from-two-notes",
+   "target": "dead-air"
+  },
+  {
+   "source": "a-weak-signal",
+   "target": "dead-air"
+  },
+  {
+   "source": "carts-that-jam",
+   "target": "dead-air"
+  },
+  {
+   "source": "dead-air",
+   "target": "four-lines-and-a-hold-button"
+  },
+  {
+   "source": "dead-air",
+   "target": "letters-with-a-voice"
+  },
+  {
+   "source": "dead-air",
+   "target": "menus-that-went-stale"
+  },
+  {
+   "source": "dead-air",
+   "target": "one-panel-to-copy"
+  },
+  {
+   "source": "dead-air",
+   "target": "posters-drawn-in-python"
+  },
+  {
+   "source": "dead-air",
+   "target": "records-old-enough-to-use"
+  },
+  {
+   "source": "dead-air",
+   "target": "records-that-duck"
+  },
+  {
+   "source": "dead-air",
+   "target": "same-loudness-for-every-song"
+  },
+  {
+   "source": "dead-air",
+   "target": "the-game-takes-its-own-screenshots"
+  },
+  {
+   "source": "dead-air",
+   "target": "the-program-log"
+  },
+  {
+   "source": "dead-air",
+   "target": "the-ratings-book"
+  },
+  {
+   "source": "dead-air",
+   "target": "the-request-board"
+  },
+  {
+   "source": "dead-air",
+   "target": "the-supply-catalog"
+  },
+  {
+   "source": "dead-air",
+   "target": "the-teleprinter"
+  },
+  {
+   "source": "dead-air",
+   "target": "two-million-pixels"
+  },
+  {
+   "source": "basic-enemies",
+   "target": "hive-exe"
+  },
+  {
+   "source": "health-bar-and-story-screens",
+   "target": "hive-exe"
+  },
+  {
+   "source": "hive-exe",
+   "target": "six-levels"
+  },
+  {
+   "source": "hive-exe",
+   "target": "team-repo"
+  },
+  {
+   "source": "a-hint-you-have-to-earn",
+   "target": "pourdle"
+  },
+  {
+   "source": "adding-a-drink",
+   "target": "pourdle"
+  },
+  {
+   "source": "bottles-drawn-in-code",
+   "target": "pourdle"
+  },
+  {
+   "source": "pourdle",
+   "target": "practice-comes-first"
+  },
+  {
+   "source": "pourdle",
+   "target": "sharing-without-spoiling"
+  },
+  {
+   "source": "pourdle",
+   "target": "streaks-without-an-account"
+  },
+  {
+   "source": "pourdle",
+   "target": "typing-limon-finds-lim-n"
+  },
+  {
+   "source": "an-old-site-anyone-can-use",
+   "target": "borrowing-from-1999",
+   "why": "Old look, current habits"
+  },
+  {
+   "source": "clues-that-play-fair",
+   "target": "horror",
+   "why": "Quiet, and fair about it"
+  },
+  {
+   "source": "data-driven-design",
+   "target": "eight-nights-of-chat",
+   "why": "The chat scripts hold no code"
+  },
+  {
+   "source": "eight-nights-of-chat",
+   "target": "the-website-is-the-level",
+   "why": "The chat room is one of its three sites"
+  },
+  {
+   "source": "mail-that-arrives-on-its-own",
+   "target": "night-director",
+   "why": "Both wait for a time or a condition, then fire"
+  },
+  {
+   "source": "music-with-no-files",
+   "target": "web-games",
+   "why": "Nothing extra to download"
+  },
+  {
+   "source": "tests-that-play-the-game",
+   "target": "web-games",
+   "why": "Easy to automate, because it's only a browser"
+  },
+  {
+   "source": "blender",
+   "target": "model-stand",
+   "why": "Where the models are made"
+  },
+  {
+   "source": "am-radio-sound",
+   "target": "radio",
+   "why": "The same narrow band, made in the browser"
+  },
+  {
+   "source": "a-weak-signal",
+   "target": "radio",
+   "why": "The receiver came from this"
+  },
+  {
+   "source": "crimson-wood",
+   "target": "trunk",
+   "why": "It's all from here"
+  },
+  {
+   "source": "a-hud-made-of-text",
+   "target": "ascii-renderer",
+   "why": "Both share one character grid"
+  },
+  {
+   "source": "a-map-you-uncover",
+   "target": "saves-that-survive",
+   "why": "The explored squares go in the save"
+  },
+  {
+   "source": "an-eight-minute-day",
+   "target": "sounds-in-space",
+   "why": "The time of day picks the background"
+  },
+  {
+   "source": "bleed-and-poison",
+   "target": "hit-feel",
+   "why": "Blood loss gets its own freeze and shake"
+  },
+  {
+   "source": "deer-rabbits-and-crows",
+   "target": "enemy-thinking",
+   "why": "The same trick: short rules that look like intent"
+  },
+  {
+   "source": "dying-costs-something",
+   "target": "inspirations",
+   "why": "This one comes straight from Elden Ring"
+  },
+  {
+   "source": "four-cameras",
+   "target": "seated-camera",
+   "why": "The opposite problem: a camera that can barely move"
+  },
+  {
+   "source": "bleed-and-poison",
+   "target": "four-weapons",
+   "why": "Two of the four build them up"
+  },
+  {
+   "source": "data-driven-design",
+   "target": "four-weapons",
+   "why": "One row per weapon"
+  },
+  {
+   "source": "glow-over-text",
+   "target": "shaders",
+   "why": "A blur in two passes, one per direction"
+  },
+  {
+   "source": "ascii-renderer",
+   "target": "glow-over-text",
+   "why": "It sits on top of the finished characters"
+  },
+  {
+   "source": "a-forest-in-groves",
+   "target": "grass-that-moves-aside",
+   "why": "Grass grows thickest where trees leave gaps"
+  },
+  {
+   "source": "hooves-that-don-t-skate",
+   "target": "pose-blending",
+   "why": "Walk and gallop are blended by speed"
+  },
+  {
+   "source": "mac-and-windows",
+   "target": "team-repo",
+   "why": "The same two systems, with more people"
+  },
+  {
+   "source": "one-recording-twenty-footsteps",
+   "target": "sounds-in-space",
+   "why": "Each step is then placed in the world"
+  },
+  {
+   "source": "one-recording-twenty-footsteps",
+   "target": "sound-from-code",
+   "why": "Cutting it up is code, the recording is real"
+  },
+  {
+   "source": "outlines-made-of-slashes",
+   "target": "two-pictures-at-once",
+   "why": "Material borders become outlines"
+  },
+  {
+   "source": "ascii-renderer",
+   "target": "outlines-made-of-slashes",
+   "why": "Edges are drawn before brightness is"
+  },
+  {
+   "source": "four-weapons",
+   "target": "poise",
+   "why": "The greatsword is built to break it"
+  },
+  {
+   "source": "enemy-thinking",
+   "target": "poise",
+   "why": "Heavy enemies keep swinging through small hits"
+  },
+  {
+   "source": "reflections-from-underground",
+   "target": "what-the-fog-hides",
+   "why": "Both skip work you would never see"
+  },
+  {
+   "source": "mac-and-windows",
+   "target": "saves-that-survive",
+   "why": "Each one keeps saves in a different place"
+  },
+  {
+   "source": "ascii-renderer",
+   "target": "smaller-letters-for-people",
+   "why": "It decides when a cell gets split"
+  },
+  {
+   "source": "hooves-that-don-t-skate",
+   "target": "taming-a-horse",
+   "why": "The horse you win uses it"
+  },
+  {
+   "source": "parry-timing",
+   "target": "three-hit-combo",
+   "why": "The blow you parry lands on frame 23"
+  },
+  {
+   "source": "data-driven-design",
+   "target": "three-hit-combo",
+   "why": "Swings are rows in a table"
+  },
+  {
+   "source": "shaders",
+   "target": "two-pictures-at-once",
+   "why": "One pass writes both images"
+  },
+  {
+   "source": "blender",
+   "target": "walls-from-boxes-and-circles",
+   "why": "The shapes are measured in Blender's own space"
+  },
+  {
+   "source": "a-desk-that-checks-itself",
+   "target": "tests-that-play-the-game",
+   "why": "Both let a script catch the mistake"
+  },
+  {
+   "source": "a-desk-that-checks-itself",
+   "target": "made-by-rules",
+   "why": "The room is generated from a list"
+  },
+  {
+   "source": "a-weak-signal",
+   "target": "am-radio-sound",
+   "why": "The thin sound comes from the same kind of filter"
+  },
+  {
+   "source": "a-weak-signal",
+   "target": "made-by-rules",
+   "why": "Random, but the same every time"
+  },
+  {
+   "source": "carts-that-jam",
+   "target": "dead-air-meter",
+   "why": "A jam starts the clock"
+  },
+  {
+   "source": "carts-that-jam",
+   "target": "the-supply-catalog",
+   "why": "Fresh tapes halve the odds"
+  },
+  {
+   "source": "four-lines-and-a-hold-button",
+   "target": "night-director",
+   "why": "It decides who rings and when"
+  },
+  {
+   "source": "dead-air-meter",
+   "target": "four-lines-and-a-hold-button",
+   "why": "A caller on air counts as sound"
+  },
+  {
+   "source": "horror",
+   "target": "letters-with-a-voice",
+   "why": "Taking a sound away does more than adding one"
+  },
+  {
+   "source": "menus-that-went-stale",
+   "target": "one-panel-to-copy",
+   "why": "Fixed once, for all of them"
+  },
+  {
+   "source": "one-panel-to-copy",
+   "target": "seated-camera",
+   "why": "The desk objects share one class the same way"
+  },
+  {
+   "source": "am-radio-sound",
+   "target": "records-old-enough-to-use",
+   "why": "Old and new records all end up sounding worn"
+  },
+  {
+   "source": "am-radio-sound",
+   "target": "records-that-duck",
+   "why": "Both happen on the music bus"
+  },
+  {
+   "source": "dead-air-meter",
+   "target": "records-that-duck",
+   "why": "A quiet record still counts"
+  },
+  {
+   "source": "am-radio-sound",
+   "target": "same-loudness-for-every-song",
+   "why": "It measures through the radio's own filter"
+  },
+  {
+   "source": "tests-that-play-the-game",
+   "target": "the-game-takes-its-own-screenshots",
+   "why": "Both play without a person"
+  },
+  {
+   "source": "the-program-log",
+   "target": "the-ratings-book",
+   "why": "Every duty moves the share"
+  },
+  {
+   "source": "data-driven-design",
+   "target": "the-program-log",
+   "why": "Duties live in the night file"
+  },
+  {
+   "source": "data-driven-design",
+   "target": "the-ratings-book",
+   "why": "Balancing is editing one file"
+  },
+  {
+   "source": "dead-air-meter",
+   "target": "the-ratings-book",
+   "why": "Silence costs you share"
+  },
+  {
+   "source": "the-ratings-book",
+   "target": "the-request-board",
+   "why": "Requests are worth the most"
+  },
+  {
+   "source": "four-lines-and-a-hold-button",
+   "target": "the-request-board",
+   "why": "Requests come in by phone"
+  },
+  {
+   "source": "the-program-log",
+   "target": "the-teleprinter",
+   "why": "Some bulletins are on the list"
+  },
+  {
+   "source": "two-million-pixels",
+   "target": "what-the-fog-hides",
+   "why": "Both are about drawing less"
+  },
+  {
+   "source": "basic-enemies",
+   "target": "six-levels",
+   "why": "The enemies you meet on the way to each boss"
+  },
+  {
+   "source": "six-levels",
+   "target": "two-bosses",
+   "why": "I designed both arenas"
+  },
+  {
+   "source": "team-repo",
+   "target": "what-i-built-on-hive-exe",
+   "why": "These are the parts I merged into it"
+  },
+  {
+   "source": "a-hint-you-have-to-earn",
+   "target": "scoring-a-guess",
+   "why": "It helps when the letters don't"
+  },
+  {
+   "source": "bottles-drawn-in-code",
+   "target": "web-games",
+   "why": "Fewer files, faster to open"
+  },
+  {
+   "source": "practice-comes-first",
+   "target": "same-drink-for-everyone",
+   "why": "Daily is one tap away"
+  },
+  {
+   "source": "scoring-a-guess",
+   "target": "sharing-without-spoiling",
+   "why": "The squares come from the same scoring"
+  },
+  {
+   "source": "same-drink-for-everyone",
+   "target": "streaks-without-an-account",
+   "why": "The daily game is the one that counts"
+  },
+  {
+   "source": "adding-a-drink",
+   "target": "typing-limon-finds-lim-n",
+   "why": "So names can be spelled the way they really are"
+  }
+ ]
+}
