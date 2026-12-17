@@ -1071,12 +1071,12 @@ async function start() {
     finds.mark(toy)
     if (toy === 'guitar') sound.strum()
     if (toy === 'clock') sound.chime(new Date().getHours() % 12 || 12)
-    if (toy === 'kettle') sound.whistle()
+    if (toy === 'kettle') sound.kettle()
     if (toy === 'window') sound.thunder()
     if (toy === 'bear') sound.growl()
     if (toy === 'mushroom') sound.boop(which)
     if (toy === 'lamp') sound.click()
-    if (toy === 'chandelier') sound.whoosh()
+    if (toy === 'chandelier') sound.blow()
   }
 
   // keep labels on their objects, and hide any that would overlap
@@ -1408,7 +1408,7 @@ async function start() {
 
   $('#day').addEventListener('click', () => setDay(!dayWant))
 
-  $('#sound').addEventListener('click', () => {
+  const flip = () => {
     let on = false
 
     try {
@@ -1420,6 +1420,14 @@ async function start() {
     $('#sound').setAttribute('aria-pressed', on)
     $('#sound').setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on')
     $('#sound').title = on ? 'Turn sound off' : 'Turn sound on'
+    document.querySelectorAll('[data-sound]').forEach(b => b.textContent = on ? 'Turn sound off' : 'Turn sound on')
+  }
+
+  // the games hide the menu, so they have a sound button of their own
+
+  for (const b of document.querySelectorAll('#sound, [data-sound]')) b.addEventListener('click', () => {
+    flip()
+    if (b.id !== 'sound') b.blur()
   })
 
   // take a picture of whatever is on screen, on an instant-photo card

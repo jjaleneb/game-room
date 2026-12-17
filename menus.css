@@ -1060,3 +1060,24 @@ body.aim #view {
     animation: none;
   }
 }
+
+/* the sound button inside the games */
+
+#duel [data-sound] {
+  min-height: 46px;
+  padding: 0 20px;
+  background: var(--night);
+  font: 400 17px/1 var(--title);
+}
+
+#duel.over [data-sound],
+#cans.over [data-sound] {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  #duel .top,
+  #cans .top {
+    flex-wrap: wrap;
+  }
+}
