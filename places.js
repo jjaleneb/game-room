@@ -880,7 +880,15 @@ export function buildPlaces(kit, data) {
         uv.x += sin(uv.y * 90.0 + time * 6.0) * 0.0012;
         vec3 col = vec3(texture2D(pic, uv + vec2(0.002, 0)).r, texture2D(pic, uv).g, texture2D(pic, uv - vec2(0.002, 0)).b);
         float n = hash(floor(vUv * vec2(150.0, 110.0)) + floor(time * 18.0));
-        col = mix(col * 1.5, vec3(n * 0.55), snow);
+
+        // video comes in as screen color, so turn it back into light
+
+        col = pow(col, vec3(1.9));
+
+        // lift dark games and hold back bright ones
+
+        col *= 2.0 / (1.0 + max(col.r, max(col.g, col.b)) * 1.6);
+        col = mix(col, vec3(n * 0.55), snow);
         col += (n - 0.5) * 0.05;
         col *= 0.82 + 0.18 * sin(vUv.y * 480.0);
         float band = smoothstep(0.08, 0.0, abs(fract(vUv.y + time * 0.07) - 0.5));
