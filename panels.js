@@ -41,7 +41,7 @@ export const widgets = {
 
   bench: {
     after(n, { commits, esc }) {
-      const last = Object.keys(commits.days).sort().at(-1)
+      const last = commits.live ? new Date().toLocaleDateString('en-CA') : Object.keys(commits.days).sort().at(-1)
       const first = Object.keys(commits.days).sort()[0]
       const weeks = 12
       const end = new Date(last + 'T12:00:00Z')
@@ -55,7 +55,7 @@ export const widgets = {
       return `
         <h3>Commits by day</h3>
         <div class="pegs" role="img" aria-label="${commits.total} commits between ${day(first)} and ${day(last)}">${pegs}</div>
-        <p class="small">${commits.total} commits since ${day(first)}. Saved ${day(commits.saved)}.</p>
+        <p class="small">${commits.total} commits since ${day(first)}. ${commits.live ? 'Live from GitHub.' : `Saved ${day(commits.saved)}.`}</p>
         <h3>Latest commits</h3>
         <ul class="commits">${commits.recent.map(c => `<li><a href="${esc(c.url)}"><small>${esc(c.name)}, ${day(c.at.slice(0, 10))}</small>${esc(c.text)}</a></li>`).join('')}</ul>`
     }

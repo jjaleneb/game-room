@@ -1,5 +1,6 @@
 // camera, clicks, labels and the side panel
 
+import { liveCommits } from './live.js'
 import * as T from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js'
@@ -29,7 +30,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches
 const narrow = () => innerWidth <= 760
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
 
-const [graph, commits, stars] = await Promise.all(['graph.json', 'commits.json', 'stars.json'].map(async f => (await fetch(f)).json()))
+const [graph, saved, stars] = await Promise.all(['graph.json', 'commits.json', 'stars.json'].map(async f => (await fetch(f)).json()))
+const commits = await liveCommits(saved)
 const byId = Object.fromEntries(graph.nodes.map(n => [n.id, n]))
 const games = Object.keys(spots).map(id => byId[id]).filter(n => n?.type === 'game')
 const places = Object.keys(spots).map(id => byId[id]).filter(n => n?.type === 'place')
