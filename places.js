@@ -249,9 +249,9 @@ export function buildPlaces(kit, data) {
   board.position.set(0.5, 0.925, -0.12)
   board.rotation.set(-0.22, -0.12, 0)
   board.add(soft(0.62, 0.46, 0.035, 0.012, darkWood, [0, 0.23, 0]))
-  const newest = Object.keys(data.commits.days).sort().at(-1)
+  const newest = data.commits.live ? new Date().toLocaleDateString('en-CA') : Object.keys(data.commits.days).sort().at(-1)
   const end = new Date(newest + 'T12:00:00Z')
-  const pegs = ['#4a2c19', '#8a4b1c', '#d17a26', '#ffb347'].map((c, i) => std(c, { emissive: c, emissiveIntensity: i * 0.22, roughness: 0.5 }))
+  const pegs = ['#1f3324', '#3f7048', '#74ad5a', '#cdec86'].map((c, i) => std(c, { emissive: c, emissiveIntensity: i * 0.22, roughness: 0.5 }))
 
   for (let i = 0; i < weeks * 7; i++) {
     const d = new Date(end - (weeks * 7 - 1 - i) * 864e5).toISOString().slice(0, 10)
